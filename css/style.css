@@ -1824,6 +1824,226 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 
 
 /* ==========================================================================
+   16. ROTATIONS, STATUS CHIPS & CAPSTONE MILESTONES
+   Used by basic-science-rotation.html, community-rotation.html,
+   looking-ahead.html (clinical rotation), capstone.html and the home page.
+   ========================================================================== */
+
+/* Status chips: complete / ongoing / upcoming. Same pill as .chip, with
+   a small dot in front so the state reads at a glance. */
+.chip--done,
+.chip--ongoing,
+.chip--upcoming { display: inline-flex; align-items: center; gap: 0.4em; }
+.chip--done::before,
+.chip--ongoing::before,
+.chip--upcoming::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip--done     { color: #2f6f6b; background: #e8f1f0; border-color: #b9d5d2; }
+.chip--ongoing  { color: #8a5a12; background: #fdf3e2; border-color: #efd3a1; }
+.chip--ongoing::before { animation: status-pulse 1.8s ease-in-out infinite; }
+.chip--upcoming { color: #5a6764; background: #f2f2ef; border-color: #dcdbd5; }
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+/* A status chip sitting at the top of a card */
+.card > .chip:first-child { margin: 0 0 0.6rem; }
+
+/* Page head with a graphic on the right (rotation pages) */
+.page-head--split .container {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 2.5rem;
+  align-items: center;
+}
+.page-head-graphic { color: var(--accent); }
+.page-head-graphic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.page-head .chip { margin: 0 0 0.8rem; }
+
+/* --- EEG head (basic science rotation) ---
+   Head from above with 10-20 electrode sites; the sites light up in a
+   staggered wave and an EEG trace scrolls underneath. */
+.eeg-site {
+  fill: var(--bg);
+  stroke: currentColor;
+  stroke-width: 1.6;
+  animation: eeg-site-glow 3.2s ease-in-out infinite;
+}
+@keyframes eeg-site-glow {
+  0%, 70%, 100% { fill: var(--bg); }
+  15%, 35%      { fill: currentColor; }
+}
+/* The trace repeats every 50 units, so sliding it 50 left loops seamlessly. */
+.eeg-trace { animation: eeg-trace-scroll 2s linear infinite; }
+@keyframes eeg-trace-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50px); }
+}
+
+/* Row of headline numbers */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stat-row > li {
+  max-width: none;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.stat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.stat-label { font-size: 0.9rem; color: var(--ink-soft); }
+.stat-note { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--ink-faint); }
+
+/* Numbered steps, side by side */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li {
+  max-width: none;
+  position: relative;
+  padding-top: 3.1rem;
+  counter-increment: step;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0; left: 0;
+  width: 2.3rem; height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.steps h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.steps p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* Small card header icon (feature grids) */
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  margin-bottom: 0.8rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+.feature-icon svg { width: 22px; height: 22px; display: block; }
+
+/* --- Care pathway (community rotation) ---
+   Three stops joined by a line, with a dot travelling clinic -> PSSO. */
+.pathway {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+.pathway::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 16.66%; right: 16.66%;
+  height: 3px;
+  background: var(--accent-line);
+}
+.pathway::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 16.66%;
+  width: 13px; height: 13px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: pathway-travel 4.5s ease-in-out infinite;
+}
+@keyframes pathway-travel {
+  0%, 10%   { left: 16.66%; opacity: 1; }
+  45%, 55%  { left: 50%; }
+  90%       { left: 83.33%; opacity: 1; }
+  100%      { left: 83.33%; opacity: 0; }
+}
+.pathway > li { max-width: none; position: relative; text-align: center; }
+.pathway-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  color: var(--accent);
+}
+.pathway-node svg { width: 26px; height: 26px; display: block; }
+.pathway > li.is-us .pathway-node { background: var(--accent); color: #fff; }
+.pathway h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+.pathway p { margin: 0 auto; font-size: 0.92rem; color: var(--ink-soft); max-width: 26ch; }
+
+/* --- Capstone: milestones --- */
+.timeline .what a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--accent-line); }
+.timeline .what a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.timeline .chip { margin: 0.5rem 0 0; }
+
+/* How the question changed: M1 card -> arrow -> M2 card */
+.evolution {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
+.evolution-arrow {
+  align-self: center;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.evolution .card p:not(.label) { margin-bottom: 0; }
+
+#m1, #m2, #m3 { scroll-margin-top: 130px; }
+
+/* Eyebrow above a section heading (same look as the page-head one) */
+.section .eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+/* ==========================================================================
    15. RESPONSIVE
    Two breakpoints: 900px (nav collapses, journey map goes vertical)
    and 640px (single-column grids).
@@ -1957,6 +2177,16 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
     font-size: 0.85rem;
   }
   .artifact-graphic { display: none; }
+
+  /* Rotation pages, capstone milestones */
+  .page-head--split .container { grid-template-columns: 1fr; }
+  .page-head-graphic { display: none; }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: 1fr; }
+  .pathway { grid-template-columns: 1fr; gap: 1.75rem; }
+  .pathway::before, .pathway::after { display: none; }
+  .evolution { grid-template-columns: 1fr; }
+  .evolution-arrow { justify-self: center; transform: rotate(90deg); }
 }
 
 /* Respect users who prefer reduced motion */

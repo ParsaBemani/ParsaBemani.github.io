@@ -14,18 +14,27 @@ about.html            Long-form biography
 education.html        Chooser page: one card per university
 research.html         Every research project, linking out to full write-ups
 involvement.html      Volunteering, extracurriculars, athletics
-looking-ahead.html    Upcoming Works — community rotation with PSSO
+looking-ahead.html    Upcoming Works — the clinical rotation (also "Clinical" in the
+                      Masters Rotations menu)
 contact.html          Email, university address, LinkedIn / CV
 
 masters.html          Masters hub — reached from Education > "More information"
   lab-bootcamp.html     Basic science rotation — two timelines, one per wet-lab
                         technique track (RT-qPCR, Western Blot)
-  capstone.html         Parkinson's diagnosis capstone
-  seminars.html         Friday seminar series entries
+  capstone.html         Parkinson's capstone, organised by milestone (M1–M3), with
+                        how the wicked problem changed between milestones
+  basic-science-rotation.html  Basic science rotation — the EEG knowledge base
+  community-rotation.html      Community rotation with PSSO
+  seminars.html         Friday seminar series entries + link to the 9701 course
   courses/
     sci-comm.html       Scientific Communication + instructor thank-you
-    ethics.html         Academic Integrity (placeholder for now)
+    ethics.html         Academic Integrity
     sci-policy.html     Science Policy
+    ethical-research.html    Ethical Research Practices (9504)
+    designing-research.html  Designing, Analysing and Interpreting Research (9502)
+    data-science.html        Data Science
+    career-development.html  Career Development and Communication Skills (9701),
+                             linked from Seminars rather than the Courses menu
 
 uoft.html            UofT hub — reached from Education > "More information"
                        degree & distinctions, graduation photo, research write-up
@@ -33,7 +42,7 @@ uoft.html            UofT hub — reached from Education > "More information"
 files/                 Downloadable documents (e.g. the UofT research report)
 images/                Photos (e.g. the UofT graduation photo)
 css/style.css          All styling, in numbered sections
-js/main.js             Mobile menu, Courses wheel, journey-map accordion
+js/main.js             Mobile menu, Masters nav dropdowns, Courses wheel
 ```
 
 **How the Masters and UofT hubs work.** Everything belonging to a specific
@@ -44,7 +53,7 @@ under a hub are indented above to show the hierarchy — they're still ordinary
 files in the root folder, not subfolders. Each carries a breadcrumb
 (`Education › Masters › This page`) and marks **Education** as the active nav
 item. `looking-ahead.html` is the one exception: it's linked from the Masters
-hub (the rotation runs with the capstone team) but is also its own top-level
+Rotations menu (as the upcoming clinical rotation) but is also its own top-level
 nav item, so it has no breadcrumb and marks itself active rather than
 Education.
 

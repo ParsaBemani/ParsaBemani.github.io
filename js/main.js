@@ -6,7 +6,7 @@
 
    1. Mobile menu toggle
    2. Header height -> --header-h (parks the sticky section nav)
-   3. Masters section-nav Courses dropdown
+   3. Masters section-nav dropdowns (Courses, Rotations)
    4. Courses wheel menu (home page and Masters hub)
    5. Footer year
    ========================================================================== */
@@ -58,29 +58,42 @@ document.addEventListener('DOMContentLoaded', function () {
      nothing here touches the other two.
      ------------------------------------------------------------------ */
 
-  var subnavToggle = document.querySelector('.subnav-toggle');
-  var subnavMenu = document.getElementById('subnav-courses');
+  // Every .subnav-toggle opens the menu named by its aria-controls
+  // (Courses -> #subnav-courses, Rotations -> #subnav-rotations). Only one
+  // can be open at a time.
+  var subnavPairs = [];
+  document.querySelectorAll('.subnav-toggle').forEach(function (toggle) {
+    var menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (menu) { subnavPairs.push({ toggle: toggle, menu: menu }); }
+  });
 
-  if (subnavToggle && subnavMenu) {
+  if (subnavPairs.length) {
 
-    var setSubnavMenu = function (open) {
-      subnavToggle.setAttribute('aria-expanded', String(open));
-      subnavMenu.hidden = !open;
+    // setSubnavMenu(false) closes every menu; setSubnavMenu(true, pair)
+    // opens that one and closes the rest.
+    var setSubnavMenu = function (open, pair) {
+      subnavPairs.forEach(function (p) {
+        var isOpen = open && p === pair;
+        p.toggle.setAttribute('aria-expanded', String(isOpen));
+        p.menu.hidden = !isOpen;
+      });
     };
 
-    subnavToggle.addEventListener('click', function (event) {
-      event.stopPropagation();  // don't trip the outside-click handler below
-      // Shut the Courses wheel if it's open, so only one menu shows at a
-      // time. setCourseWheel is declared further down; by the time a click
-      // can happen it has been assigned.
-      if (typeof setCourseWheel === 'function') { setCourseWheel(false); }
-      setSubnavMenu(subnavToggle.getAttribute('aria-expanded') !== 'true');
-    });
+    subnavPairs.forEach(function (pair) {
+      pair.toggle.addEventListener('click', function (event) {
+        event.stopPropagation();  // don't trip the outside-click handler below
+        // Shut the Courses wheel if it's open, so only one menu shows at a
+        // time. setCourseWheel is declared further down; by the time a click
+        // can happen it has been assigned.
+        if (typeof setCourseWheel === 'function') { setCourseWheel(false); }
+        setSubnavMenu(pair.toggle.getAttribute('aria-expanded') !== 'true', pair);
+      });
 
-    // Clicking a course link inside shouldn't close the menu before the
-    // browser has started navigating.
-    subnavMenu.addEventListener('click', function (event) {
-      event.stopPropagation();
+      // Clicking a link inside shouldn't close the menu before the
+      // browser has started navigating.
+      pair.menu.addEventListener('click', function (event) {
+        event.stopPropagation();
+      });
     });
 
     document.addEventListener('click', function () {
@@ -88,10 +101,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        setSubnavMenu(false);
-        subnavToggle.focus();
-      }
+      if (event.key !== 'Escape') { return; }
+      var open = subnavPairs.filter(function (p) { return !p.menu.hidden; })[0];
+      setSubnavMenu(false);
+      if (open) { open.toggle.focus(); }
     });
   }
 

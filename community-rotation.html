@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Rotation — Parsa Bemani</title>
+  <meta name="description" content="My community rotation with Parkinson Society Southwestern Ontario (PSSO): physician outreach connecting people with Parkinson's to PSSO's programs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== SITE HEADER (repeated on every page — keep in sync) ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html">Parsa Bemani</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link is-active" href="education.html">Education</a></li>
+        <li><a class="nav-link" href="research.html">Research</a></li>
+        <li><a class="nav-link" href="involvement.html">Involvement</a></li>
+        <li><a class="nav-link" href="looking-ahead.html">Upcoming Works</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ===== MASTERS SECTION NAV ===== -->
+<nav class="subnav" aria-label="Masters program sections">
+  <div class="container subnav-inner">
+    <span class="subnav-label">Masters of Medical Sciences</span>
+
+    <ul class="subnav-list">
+      <li><a class="subnav-link" href="masters.html">Overview</a></li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-courses">
+          Courses <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-courses" hidden>
+          <li><a href="courses/sci-comm.html">Sci Comm</a></li>
+          <li><a href="courses/ethics.html">Academic Integrity</a></li>
+          <li><a href="courses/sci-policy.html">Sci Policy</a></li>
+          <li><a href="courses/ethical-research.html">Ethical Research</a></li>
+          <li><a href="courses/designing-research.html">Designing Research</a></li>
+          <li><a href="courses/data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle is-active" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a href="basic-science-rotation.html">Basic Science</a></li>
+          <li><a class="is-active" href="community-rotation.html" aria-current="page">Community</a></li>
+          <li><a href="looking-ahead.html">Clinical (upcoming)</a></li>
+        </ul>
+      </li>
+
+      <li><a class="subnav-link" href="lab-bootcamp.html">Lab Bootcamp</a></li>
+      <li><a class="subnav-link" href="seminars.html">Seminars</a></li>
+      <li><a class="subnav-link" href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ======================= PAGE INTRO ======================= -->
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="education.html">Education</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="masters.html">Masters</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Community Rotation</span>
+      </nav>
+
+      <span class="chip chip--ongoing">Rotation ongoing</span>
+      <p class="eyebrow">Community rotation</p>
+      <h1>Parkinson Society Southwestern Ontario</h1>
+      <p class="lede">
+        A community rotation that takes our capstone work out of the literature and into the
+        community it's about.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================= THE GAP =======================
+       The pathway graphic: three stops, with a dot travelling from the
+       clinic to PSSO. Our team is the middle stop (.is-us). Styles in
+       section 16 of css/style.css.
+       ======================================================= -->
+  <section class="section">
+    <div class="container">
+      <h2>The gap we're working on</h2>
+      <p>
+        As part of my <a href="capstone.html">capstone team</a>, I'm completing a community
+        rotation in partnership with <strong>Parkinson Society Southwestern Ontario (PSSO)</strong>.
+        A Parkinson's diagnosis usually happens in a physician's office, but much of the support
+        that helps people live well with the disease &mdash; support groups, education and
+        advocacy &mdash; happens in the community. Our role is to help close the
+        distance between the two.
+      </p>
+
+      <ol class="pathway">
+        <li>
+          <span class="pathway-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v4a4 4 0 0 0 8 0v-4"/><path d="M10 12.5v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="10.5" r="2"/></svg>
+          </span>
+          <h3>The clinic</h3>
+          <p>A patient receives a Parkinson's diagnosis from their physician.</p>
+        </li>
+        <li class="is-us">
+          <span class="pathway-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h11"/><path d="m11 8 4 4-4 4"/><path d="M18 5v14"/></svg>
+          </span>
+          <h3>Physician outreach</h3>
+          <p>Our team reaches out to physicians on PSSO's behalf.</p>
+        </li>
+        <li>
+          <span class="pathway-node" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </span>
+          <h3>PSSO support</h3>
+          <p>The patient is connected to PSSO's programs and services.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT PSSO ======================= -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2>About PSSO</h2>
+      <p>
+        Parkinson Society Southwestern Ontario is a registered charity based in London, Ontario.
+        Its mission is to improve quality of life and care for people living with Parkinson's
+        across Southwestern Ontario, and its work spans four areas:
+      </p>
+
+      <div class="grid cols-2" style="margin-top:1.5rem;">
+
+        <div class="card card--static">
+          <h3>Support services</h3>
+          <p>Volunteer-led support groups for people with Parkinson's and their care partners.</p>
+        </div>
+
+        <div class="card card--static">
+          <h3>Education</h3>
+          <p>Professional education for healthcare providers, plus regional workshops.</p>
+        </div>
+
+        <div class="card card--static">
+          <h3>Advocacy</h3>
+          <p>Raising the profile of Parkinson's and the needs of the community it affects.</p>
+        </div>
+
+        <div class="card card--static">
+          <h3>Research</h3>
+          <p>Supporting research, and sharing developments through a bi-annual magazine.</p>
+        </div>
+
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <a class="btn btn--ghost" href="https://psso.ca/" target="_blank" rel="noopener noreferrer">Visit PSSO &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT WE'RE DOING ======================= -->
+  <section class="section">
+    <div class="container">
+      <h2>What we're doing</h2>
+      <p>
+        Our group is running an outreach program to physicians on PSSO's behalf. The aim is to
+        help connect physicians' Parkinson's patients with the programs and services PSSO already
+        offers &mdash; closing the gap between a diagnosis in a clinic and the support available
+        after it.
+      </p>
+      <div class="todo">
+        <p>Details of the outreach so far &mdash; who we've reached, the materials we've made,
+           and what's next.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT I'M LEARNING ======================= -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2>What I'm learning</h2>
+      <div class="todo">
+        <p>A short reflection on the rotation so far.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== SITE FOOTER (repeated on every page) ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span data-year>2026</span> Parsa Bemani</p>
+    <p>Built with plain HTML, CSS &amp; JavaScript.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

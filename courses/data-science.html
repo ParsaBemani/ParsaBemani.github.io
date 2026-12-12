@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Science — Parsa Bemani</title>
+  <meta name="description" content="Data Science — analysing and interpreting research data in R, from p-values to machine learning.">
+  <!-- This page sits in /courses/, so shared files are one level up: ../ -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- ===== SITE HEADER (repeated on every page — keep in sync) ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="../index.html">Parsa Bemani</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="../about.html">About</a></li>
+        <li><a class="nav-link is-active" href="../education.html">Education</a></li>
+        <li><a class="nav-link" href="../research.html">Research</a></li>
+        <li><a class="nav-link" href="../involvement.html">Involvement</a></li>
+        <li><a class="nav-link" href="../looking-ahead.html">Upcoming Works</a></li>
+        <li><a class="nav-link" href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ===== MASTERS SECTION NAV =====
+     This page lives in /courses/, so links out of the folder are prefixed
+     with ../ and the course links are plain filenames.
+     ===== -->
+<nav class="subnav" aria-label="Masters program sections">
+  <div class="container subnav-inner">
+    <span class="subnav-label">Masters of Medical Sciences</span>
+
+    <ul class="subnav-list">
+      <li><a class="subnav-link" href="../masters.html">Overview</a></li>
+
+      <li>
+        <button class="subnav-link subnav-toggle is-active" aria-expanded="false" aria-controls="subnav-courses">
+          Courses <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-courses" hidden>
+          <li><a href="sci-comm.html">Sci Comm</a></li>
+          <li><a href="ethics.html">Academic Integrity</a></li>
+          <li><a href="sci-policy.html">Sci Policy</a></li>
+          <li><a href="ethical-research.html">Ethical Research</a></li>
+          <li><a href="designing-research.html">Designing Research</a></li>
+          <li><a href="data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a href="../basic-science-rotation.html">Basic Science</a></li>
+          <li><a href="../community-rotation.html">Community</a></li>
+          <li><a href="../looking-ahead.html">Clinical (upcoming)</a></li>
+        </ul>
+      </li>
+
+      <li><a class="subnav-link" href="../lab-bootcamp.html">Lab Bootcamp</a></li>
+      <li><a class="subnav-link" href="../seminars.html">Seminars</a></li>
+      <li><a class="subnav-link" href="../capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ======================= PAGE INTRO ======================= -->
+  <div class="page-head">
+    <div class="container">
+      <!-- Breadcrumb: shows where this page sits under Education -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../education.html">Education</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="../masters.html">Masters</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Data Science</span>
+      </nav>
+
+      <p class="eyebrow">Coursework</p>
+      <h1>Data Science</h1>
+      <p class="lede">
+        Taught by <span class="todo-inline">[Instructor]</span>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="section">
+    <div class="container">
+      <h2>About the course</h2>
+      <p>
+        This course introduced the statistical and computational tools used to analyse and
+        interpret research data, with every session built around coding in R and R Markdown.
+        Topics included probability and p-values, exploring multivariate and compositional
+        datasets, principal component analysis, clustering, and machine learning methods such
+        as decision trees, random forests and support vector machines.
+      </p>
+      <p>
+        Each topic was paired with pre-readings and code that we wrote and ran together in
+        class, using real datasets to see how the choice of analysis can change the
+        conclusions drawn from the same data.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= ePORTFOLIO ARTIFACTS =======================
+       Same artifact-card markup as the other course pages (styles in
+       section 10 of css/style.css). Replace the TO DO block with
+       <ol class="artifact-list"> ... </ol> once the pieces are chosen.
+       ==================================================================== -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Selected work</h2>
+      <div class="todo">
+        <p>Selected work for this course is still to be chosen.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== SITE FOOTER (repeated on every page) ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span data-year>2026</span> Parsa Bemani</p>
+    <p>Built with plain HTML, CSS &amp; JavaScript.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

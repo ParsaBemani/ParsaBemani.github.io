@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Science Rotation — Parsa Bemani</title>
+  <meta name="description" content="My basic science rotation in Dr. Blake Butler's lab: building the EEG Construct–Measure Knowledge Base, a searchable guide to measuring cognition with EEG.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== SITE HEADER (repeated on every page — keep in sync) ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html">Parsa Bemani</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link is-active" href="education.html">Education</a></li>
+        <li><a class="nav-link" href="research.html">Research</a></li>
+        <li><a class="nav-link" href="involvement.html">Involvement</a></li>
+        <li><a class="nav-link" href="looking-ahead.html">Upcoming Works</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ===== MASTERS SECTION NAV ===== -->
+<nav class="subnav" aria-label="Masters program sections">
+  <div class="container subnav-inner">
+    <span class="subnav-label">Masters of Medical Sciences</span>
+
+    <ul class="subnav-list">
+      <li><a class="subnav-link" href="masters.html">Overview</a></li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-courses">
+          Courses <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-courses" hidden>
+          <li><a href="courses/sci-comm.html">Sci Comm</a></li>
+          <li><a href="courses/ethics.html">Academic Integrity</a></li>
+          <li><a href="courses/sci-policy.html">Sci Policy</a></li>
+          <li><a href="courses/ethical-research.html">Ethical Research</a></li>
+          <li><a href="courses/designing-research.html">Designing Research</a></li>
+          <li><a href="courses/data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle is-active" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a class="is-active" href="basic-science-rotation.html" aria-current="page">Basic Science</a></li>
+          <li><a href="community-rotation.html">Community</a></li>
+          <li><a href="looking-ahead.html">Clinical (upcoming)</a></li>
+        </ul>
+      </li>
+
+      <li><a class="subnav-link" href="lab-bootcamp.html">Lab Bootcamp</a></li>
+      <li><a class="subnav-link" href="seminars.html">Seminars</a></li>
+      <li><a class="subnav-link" href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ======================= PAGE INTRO =======================
+       .page-head--split puts the animated EEG head on the right (hidden on
+       phones). Styles in section 16 of css/style.css.
+       ========================================================== -->
+  <div class="page-head page-head--split">
+    <div class="container">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="education.html">Education</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <a href="masters.html">Masters</a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <span aria-current="page">Basic Science Rotation</span>
+        </nav>
+
+        <span class="chip chip--done">Rotation complete</span>
+        <p class="eyebrow">Basic science rotation &middot; Dr. Blake Butler's lab</p>
+        <h1>EEG Construct&ndash;Measure Knowledge Base</h1>
+        <p class="lede">
+          A searchable website that answers one question for researchers: if I want to measure
+          this, how do I do it with EEG?
+        </p>
+        <div class="btn-row" style="margin-top:1.4rem;">
+          <a class="btn" href="https://parsabemani.github.io/eeg-knowledge-base/"
+             target="_blank" rel="noopener noreferrer">Visit the knowledge base &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Decorative only: a head seen from above with 10-20 electrode sites
+           lighting up in a wave, and an EEG trace scrolling underneath. -->
+      <div class="page-head-graphic" aria-hidden="true">
+        <svg viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- nose and ears -->
+          <path d="M110 22 L120 6 L130 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 92 q-12 18 0 36" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M216 92 q12 18 0 36" fill="none" stroke="currentColor" stroke-width="2"/>
+          <!-- head outline + midline guides -->
+          <circle cx="120" cy="110" r="96" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="120" y1="14" x2="120" y2="206" stroke="currentColor" stroke-opacity="0.18"/>
+          <line x1="24" y1="110" x2="216" y2="110" stroke="currentColor" stroke-opacity="0.18"/>
+          <circle cx="120" cy="110" r="58" fill="none" stroke="currentColor" stroke-opacity="0.18"/>
+          <!-- electrode sites; delays make the wave travel front to back -->
+          <circle class="eeg-site" cx="98"  cy="38"  r="7" style="animation-delay:0s"/>
+          <circle class="eeg-site" cx="142" cy="38"  r="7" style="animation-delay:0s"/>
+          <circle class="eeg-site" cx="74"  cy="72"  r="7" style="animation-delay:.3s"/>
+          <circle class="eeg-site" cx="120" cy="66"  r="7" style="animation-delay:.3s"/>
+          <circle class="eeg-site" cx="166" cy="72"  r="7" style="animation-delay:.3s"/>
+          <circle class="eeg-site" cx="50"  cy="110" r="7" style="animation-delay:.6s"/>
+          <circle class="eeg-site" cx="84"  cy="110" r="7" style="animation-delay:.6s"/>
+          <circle class="eeg-site" cx="120" cy="110" r="7" style="animation-delay:.6s"/>
+          <circle class="eeg-site" cx="156" cy="110" r="7" style="animation-delay:.6s"/>
+          <circle class="eeg-site" cx="190" cy="110" r="7" style="animation-delay:.6s"/>
+          <circle class="eeg-site" cx="74"  cy="148" r="7" style="animation-delay:.9s"/>
+          <circle class="eeg-site" cx="120" cy="154" r="7" style="animation-delay:.9s"/>
+          <circle class="eeg-site" cx="166" cy="148" r="7" style="animation-delay:.9s"/>
+          <circle class="eeg-site" cx="98"  cy="182" r="7" style="animation-delay:1.2s"/>
+          <circle class="eeg-site" cx="142" cy="182" r="7" style="animation-delay:1.2s"/>
+          <!-- scrolling trace, clipped to a window under the head -->
+          <defs><clipPath id="eeg-window"><rect x="20" y="218" width="200" height="30"/></clipPath></defs>
+          <g clip-path="url(#eeg-window)">
+            <path class="eeg-trace" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+                  d="M20 233 l10 0 l5 -8 l5 14 l5 -12 l5 6 l10 0 l5 -4 l5 4
+                     l10 0 l5 -8 l5 14 l5 -12 l5 6 l10 0 l5 -4 l5 4
+                     l10 0 l5 -8 l5 14 l5 -12 l5 6 l10 0 l5 -4 l5 4
+                     l10 0 l5 -8 l5 14 l5 -12 l5 6 l10 0 l5 -4 l5 4
+                     l10 0 l5 -8 l5 14 l5 -12 l5 6 l10 0 l5 -4 l5 4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= THE PROBLEM ======================= -->
+  <section class="section">
+    <div class="container">
+      <h2>The problem</h2>
+      <p>
+        EEG research is spread across thousands of papers, and every one of them uses its own
+        combination of signals, electrode sites and analysis choices. A researcher who wants to
+        study something specific &mdash; how long a participant stays in REM sleep, or how well
+        they hold their attention &mdash; has to piece together which EEG signal to look at,
+        where to put the electrodes and what to look for in the recording, often from papers
+        written for specialists.
+      </p>
+      <p>
+        During my basic science rotation in Dr. Blake Butler's lab, I designed and built a
+        website that does that piecing-together in one place: every link between a cognitive
+        topic and an EEG signal, traced back to the paper and page it came from.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= BY THE NUMBERS =======================
+       Counts from the site's README at the time of writing. They grow as
+       papers are added; update them here occasionally.
+       ============================================================== -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2>By the numbers</h2>
+      <ul class="stat-row">
+        <li><span class="stat-num">24</span><span class="stat-label">source papers</span></li>
+        <li><span class="stat-num">20</span><span class="stat-label">EEG signals</span></li>
+        <li><span class="stat-num">12</span><span class="stat-label">cognitive topics</span></li>
+        <li><span class="stat-num">54</span><span class="stat-label">topic&ndash;signal links</span></li>
+      </ul>
+      <p class="stat-note">Counts at the time of writing &mdash; the knowledge base is built up paper by paper.</p>
+    </div>
+  </section>
+
+  <!-- ======================= HOW IT WORKS ======================= -->
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Search what you want to measure</h3>
+          <p>The home page asks one question &mdash; what do you want to measure? &mdash; and
+             searches across topics like memory, attention, hearing and language.</p>
+        </li>
+        <li>
+          <h3>See the signal and where it's recorded</h3>
+          <p>Each topic shows the EEG signals linked to it, how strong each link is, and a heat
+             map of where studies placed their electrodes.</p>
+        </li>
+        <li>
+          <h3>Plan the study</h3>
+          <p>The planner turns a topic, participant group and task into ranked signals, a design
+             checklist and a draft methods section that cites its sources.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= FEATURES ======================= -->
+  <section class="section section--alt">
+    <div class="container">
+      <h2>What I built into it</h2>
+
+      <div class="grid cols-3">
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="9" cy="16" r="1.2"/><circle cx="15" cy="16" r="1.2"/></svg>
+          </span>
+          <h3>Measurement guides</h3>
+          <p>Every signal has a guide with its electrode sites marked on a head map, ready to
+             download for slides and posters.</p>
+        </div>
+
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3.5" fill="currentColor" fill-opacity=".25"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/></svg>
+          </span>
+          <h3>Electrode heat maps</h3>
+          <p>For each topic, a heat map shows where its studies put their electrodes, so the
+             most common placements stand out.</p>
+        </div>
+
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5"/><path d="m9 14 2 2 4-4"/></svg>
+          </span>
+          <h3>Plan a study</h3>
+          <p>A draft of the EEG methods where every statement cites its paper, and anything
+             the papers don't say is left in [brackets] to fill in.</p>
+        </div>
+
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 11l2 2 3.5-3.5"/></svg>
+          </span>
+          <h3>Reviewed contributions</h3>
+          <p>Researchers can suggest new links, placing electrodes by drag-and-drop on a head
+             map. Admins review each one by email before it goes live.</p>
+        </div>
+
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <h3>Accounts and roles</h3>
+          <p>Invitation-only sign-in, with admin and owner roles, to keep the database free of
+             spam and false entries.</p>
+        </div>
+
+        <div class="card card--static">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h11a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H9l-4 3.5V16H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v9l-3-2.5"/></svg>
+          </span>
+          <h3>Guided tutorial</h3>
+          <p>A step-by-step tutorial, inspired by the ones in strategy games, walks new users
+             through their own research question &mdash; with a small pixel axolotl for
+             company.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT I LEARNED ======================= -->
+  <section class="section">
+    <div class="container">
+      <h2>What I learned</h2>
+      <div class="todo">
+        <p>A short reflection on the rotation and building the knowledge base.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== SITE FOOTER (repeated on every page) ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span data-year>2026</span> Parsa Bemani</p>
+    <p>Built with plain HTML, CSS &amp; JavaScript.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

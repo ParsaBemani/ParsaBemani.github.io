@@ -57,6 +57,20 @@
           <li><a href="courses/sci-comm.html">Sci Comm</a></li>
           <li><a href="courses/ethics.html">Academic Integrity</a></li>
           <li><a href="courses/sci-policy.html">Sci Policy</a></li>
+          <li><a href="courses/ethical-research.html">Ethical Research</a></li>
+          <li><a href="courses/designing-research.html">Designing Research</a></li>
+          <li><a href="courses/data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a href="basic-science-rotation.html">Basic Science</a></li>
+          <li><a href="community-rotation.html">Community</a></li>
+          <li><a href="looking-ahead.html">Clinical (upcoming)</a></li>
         </ul>
       </li>
 
@@ -104,47 +118,79 @@
     </div>
   </section>
 
-  <!-- ======================= RESEARCH QUESTION ======================= -->
-  <section class="section">
-    <div class="container">
-      <h2>Research Question / Objective</h2>
-      <p>
-        Our work is framed around evaluating and improving the techniques used to diagnose
-        Parkinson's disease, and to identify how effectively current Parkinson's disease
-        symptom tracking methods capture individual disease progression.
-      </p>
-    </div>
-  </section>
-
   <!-- ======================= MILESTONES =======================
-       A simple three-milestone visual for the year. To add or remove a
-       milestone, add/remove an <li> and update grid-template-columns for
-       .timeline in css/style.css (section 12).
-       ======================================================== -->
-  <section class="section">
+       The year at a glance. Each milestone links down to its own section
+       below (#m1, #m2, #m3) and carries a status chip — swap
+       chip--ongoing / chip--upcoming for chip--done as each one is
+       submitted. To add a milestone, add an <li> here, a section below, and
+       update grid-template-columns for .timeline in css/style.css
+       (section 12).
+       ========================================================== -->
+  <section class="section section--alt">
     <div class="container">
       <h2>Milestones</h2>
 
       <ol class="timeline">
         <li>
           <span class="when">M1 &middot; August 2026</span>
-          <span class="what">Environmental Scan</span>
+          <span class="what"><a href="#m1">Environmental Scan</a></span><br>
+          <span class="chip chip--done">Complete</span>
         </li>
         <li>
           <span class="when">M2 &middot; December 2026</span>
-          <span class="what">Literature Review</span>
+          <span class="what"><a href="#m2">Literature Review</a></span><br>
+          <span class="chip chip--ongoing">In progress</span>
         </li>
         <li>
           <span class="when">M3 &middot; April 2027</span>
-          <span class="what">Capstone Presentation</span>
+          <span class="what"><a href="#m3">Capstone Presentation</a></span><br>
+          <span class="chip chip--upcoming">Upcoming</span>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ======================= ENVIRONMENTAL SCAN ======================= -->
-  <section class="section section--alt">
+  <!-- ======================= HOW THE QUESTION EVOLVED =======================
+       The project's scope has stayed the same, but the wicked problem has
+       been refined between milestones. Rather than overwrite the original
+       question, each milestone's framing is kept side by side, so the page
+       shows how the thinking moved. When M3 refines it again, add a third
+       card + arrow (and a third column to .evolution in css/style.css,
+       section 16).
+       ======================================================================== -->
+  <section class="section">
     <div class="container">
+      <h2>How our question has evolved</h2>
+      <p>
+        The scope of our project has stayed focused on Parkinson's disease, but our wicked
+        problem has sharpened as the research has gone deeper. Each milestone's framing is kept
+        here so the progression is visible.
+      </p>
+
+      <div class="evolution">
+        <div class="card card--static">
+          <p class="label">M1 &middot; Where we started</p>
+          <p>
+            Our work is framed around evaluating and improving the techniques used to diagnose
+            Parkinson's disease, and to identify how effectively current Parkinson's disease
+            symptom tracking methods capture individual disease progression.
+          </p>
+        </div>
+
+        <span class="evolution-arrow" aria-hidden="true">&rarr;</span>
+
+        <div class="card card--static">
+          <p class="label">M2 &middot; Where we are now</p>
+          <p><span class="todo-inline">[Our refined wicked problem, as framed in the literature review]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= M1: ENVIRONMENTAL SCAN ======================= -->
+  <section class="section section--alt" id="m1">
+    <div class="container">
+      <p class="eyebrow">Milestone 1 &middot; August 2026</p>
       <h2>Environmental Scan</h2>
       <p>
         Milestone 1, submitted by our team &mdash; Brain Rotters &mdash; under the supervision
@@ -158,6 +204,28 @@
         <a class="btn" href="files/bemani-parkinsons-environmental-scan.pdf"
            target="_blank" rel="noopener noreferrer">Read the environmental scan (PDF) &rarr;</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ======================= M2: LITERATURE REVIEW ======================= -->
+  <section class="section" id="m2">
+    <div class="container">
+      <p class="eyebrow">Milestone 2 &middot; December 2026</p>
+      <h2>Literature Review</h2>
+      <div class="todo">
+        <p>A summary of the literature review and a link to the published draft.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= M3: CAPSTONE PRESENTATION ======================= -->
+  <section class="section section--alt" id="m3">
+    <div class="container">
+      <p class="eyebrow">Milestone 3 &middot; April 2027</p>
+      <h2>Capstone Presentation</h2>
+      <p>
+        The final milestone brings the year's work together in a presentation of our findings.
+      </p>
     </div>
   </section>
 

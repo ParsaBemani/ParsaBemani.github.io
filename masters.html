@@ -57,6 +57,20 @@
           <li><a href="courses/sci-comm.html">Sci Comm</a></li>
           <li><a href="courses/ethics.html">Academic Integrity</a></li>
           <li><a href="courses/sci-policy.html">Sci Policy</a></li>
+          <li><a href="courses/ethical-research.html">Ethical Research</a></li>
+          <li><a href="courses/designing-research.html">Designing Research</a></li>
+          <li><a href="courses/data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a href="basic-science-rotation.html">Basic Science</a></li>
+          <li><a href="community-rotation.html">Community</a></li>
+          <li><a href="looking-ahead.html">Clinical (upcoming)</a></li>
         </ul>
       </li>
 
@@ -109,7 +123,7 @@
 
   <!-- ======================= EXPLORE THE PROGRAM =======================
        The chooser for everything inside the degree — the same destinations
-       as the section nav at the top of the page, in card form. Four are
+       as the section nav at the top of the page, in card form. Five are
        ordinary link cards; the Courses tile is a button that opens the
        radial wheel (see js/main.js section 4).
 
@@ -117,7 +131,7 @@
        a single .course-trigger and #courses-wheel — which is why the home
        page and this page can each carry one without clashing.
 
-       .cols-2 gives an even 2x2 for the four destinations. Adding a fifth
+       .cols-2 gives three even rows for the six destinations. Adding a seventh
        would leave an orphan in the last row — switch to .grid--center then,
        which centres a short final row instead of hanging it left.
        ================================================================== -->
@@ -139,10 +153,14 @@
 
             <!-- One spoke per slot, drawn from the hub out to each item. -->
             <span class="wheel-spoke wheel-pos-top" aria-hidden="true"></span>
+            <span class="wheel-spoke wheel-pos-upper-right" aria-hidden="true"></span>
             <span class="wheel-spoke wheel-pos-lower-right" aria-hidden="true"></span>
+            <span class="wheel-spoke wheel-pos-bottom" aria-hidden="true"></span>
             <span class="wheel-spoke wheel-pos-lower-left" aria-hidden="true"></span>
+            <span class="wheel-spoke wheel-pos-upper-left" aria-hidden="true"></span>
 
-            <!-- The three courses, one per slot -->
+            <!-- The six courses, clockwise from the top in the order taken.
+                 All six hexagon slots are now used. -->
             <a class="wheel-item wheel-pos-top" href="courses/sci-comm.html">
               <span class="wheel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -152,6 +170,18 @@
                 </svg>
               </span>
               <span class="wheel-label">Sci Comm</span>
+            </a>
+
+            <a class="wheel-item wheel-pos-upper-right" href="courses/ethics.html">
+              <span class="wheel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4.5v15M7.5 19.5h9"/>
+                  <path d="M3.5 7.5H7c1.9 0 3.6-.7 5-1.5 1.4.8 3.1 1.5 5 1.5h3.5"/>
+                  <path d="M6.5 8 3.5 14.5h6zM17.5 8l-3 6.5h6z"/>
+                </svg>
+              </span>
+              <span class="wheel-label">Academic Integrity</span>
             </a>
 
             <a class="wheel-item wheel-pos-lower-right" href="courses/sci-policy.html">
@@ -166,20 +196,38 @@
               <span class="wheel-label">Sci Policy</span>
             </a>
 
-            <a class="wheel-item wheel-pos-lower-left" href="courses/ethics.html">
+            <a class="wheel-item wheel-pos-bottom" href="courses/ethical-research.html">
               <span class="wheel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                      stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 4.5v15M7.5 19.5h9"/>
-                  <path d="M3.5 7.5H7c1.9 0 3.6-.7 5-1.5 1.4.8 3.1 1.5 5 1.5h3.5"/>
-                  <path d="M6.5 8 3.5 14.5h6zM17.5 8l-3 6.5h6z"/>
+                  <path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z"/>
+                  <path d="m9 12 2 2 4-4"/>
                 </svg>
               </span>
-              <span class="wheel-label">Academic Integrity</span>
+              <span class="wheel-label">Ethical Research</span>
             </a>
 
+            <a class="wheel-item wheel-pos-lower-left" href="courses/designing-research.html">
+              <span class="wheel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 3.5h5M10.5 3.5v5.2L5.2 18a1.6 1.6 0 0 0 1.4 2.5h10.8a1.6 1.6 0 0 0 1.4-2.5l-5.3-9.3V3.5"/>
+                  <path d="M7.5 14.5h9"/>
+                </svg>
+              </span>
+              <span class="wheel-label">Designing Research</span>
+            </a>
 
-
+            <a class="wheel-item wheel-pos-upper-left" href="courses/data-science.html">
+              <span class="wheel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20h16"/>
+                  <path d="M7 16.5v-4M12 16.5V7M17 16.5v-7"/>
+                </svg>
+              </span>
+              <span class="wheel-label">Data Sci</span>
+            </a>
 
             <!-- The hub sits in the centre and doubles as the close button. -->
             <button class="wheel-hub" type="button" aria-label="Close courses menu">
@@ -206,6 +254,16 @@
 
         <a class="card" href="capstone.html">
           <h3>Capstone</h3>
+        </a>
+
+        <a class="card" href="basic-science-rotation.html">
+          <span class="chip chip--done">Complete</span>
+          <h3>Basic Science Rotation</h3>
+        </a>
+
+        <a class="card" href="community-rotation.html">
+          <span class="chip chip--ongoing">Ongoing</span>
+          <h3>Community Rotation</h3>
         </a>
       </div>
     </div>
