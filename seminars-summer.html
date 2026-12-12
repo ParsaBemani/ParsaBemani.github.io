@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Seminars — Parsa Bemani</title>
+  <meta name="description" content="Notes from the Summer 2026 Friday seminar series — guest speakers from a range of professions.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== SITE HEADER (repeated on every page — keep in sync) ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html">Parsa Bemani</a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link is-active" href="education.html">Education</a></li>
+        <li><a class="nav-link" href="research.html">Research</a></li>
+        <li><a class="nav-link" href="involvement.html">Involvement</a></li>
+        <li><a class="nav-link" href="looking-ahead.html">Upcoming Works</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ===== MASTERS SECTION NAV =====
+     Appears ONLY on the Masters hub and the pages inside it — not on any
+     top-level page. Sits below the main nav and is styled to look
+     subordinate to it (see section 4b of css/style.css).
+
+     Mark the current page's link with class="subnav-link is-active".
+     On the three course pages, the Courses *toggle* gets is-active instead.
+     ===== -->
+<nav class="subnav" aria-label="Masters program sections">
+  <div class="container subnav-inner">
+    <span class="subnav-label">Masters of Medical Sciences</span>
+
+    <ul class="subnav-list">
+      <li><a class="subnav-link" href="masters.html">Overview</a></li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-courses">
+          Courses <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-courses" hidden>
+          <li><a href="courses/sci-comm.html">Sci Comm</a></li>
+          <li><a href="courses/ethics.html">Academic Integrity</a></li>
+          <li><a href="courses/sci-policy.html">Sci Policy</a></li>
+          <li><a href="courses/ethical-research.html">Ethical Research</a></li>
+          <li><a href="courses/designing-research.html">Designing Research</a></li>
+          <li><a href="courses/data-science.html">Data Sci</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <button class="subnav-link subnav-toggle" aria-expanded="false" aria-controls="subnav-rotations">
+          Rotations <span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="subnav-menu" id="subnav-rotations" hidden>
+          <li><a href="basic-science-rotation.html">Basic Science</a></li>
+          <li><a href="community-rotation.html">Community</a></li>
+          <li><a href="looking-ahead.html">Clinical (upcoming)</a></li>
+        </ul>
+      </li>
+
+      <li><a class="subnav-link" href="lab-bootcamp.html">Lab Bootcamp</a></li>
+      <li><a class="subnav-link is-active" href="seminars.html">Seminars</a></li>
+      <li><a class="subnav-link" href="capstone.html">Capstone</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ======================= PAGE INTRO ======================= -->
+  <div class="page-head">
+    <div class="container">
+      <!-- Breadcrumb: shows where this page sits under Education -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="education.html">Education</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="masters.html">Masters</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="seminars.html">Seminars</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Summer 2026</span>
+      </nav>
+
+      <p class="eyebrow">Summer 2026</p>
+      <h1>Friday Seminar Series</h1>
+      <p class="lede">
+        Every Friday we had talks delivered by guest speakers in different professions. We were
+        given amazing insight into tools for professionalism, different careers and other
+        expert views.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================= SEMINAR ENTRIES =======================
+       Each entry is one <li class="seminar">. To add a talk, copy an entry
+       and fill in the four parts: name, profession/title, date, and a
+       one-line takeaway.
+       =============================================================== -->
+  <section class="section">
+    <div class="container">
+
+      <ul class="seminar-list">
+
+        <li class="card seminar">
+          <h3>Dr. Campbell &amp; Dr. Wood</h3>
+          <span class="date">June 12, 2026</span>
+          <p class="profession">Microsoft Suite</p>
+          <p class="takeaway">
+            This seminar was given by Dr. Campbell and Dr. Wood, who took us through a master
+            class on using the different tools at our disposal through Microsoft. This seminar
+            stood out because it taught me new tools and ways to become more professional. I
+            learned in this session that the little details are what can make me stand out
+            among my peers. From generating a clean and formatted CV to drafting an email with
+            a professional signature, I learned many new ways to become more professional by
+            using every tool available to me.
+          </p>
+          <p class="takeaway">
+            The session walked us through the different Microsoft tools and apps in detail,
+            covering features in Word, Excel, Teams, Outlook and OneDrive that I hadn't used
+            before, and showing how each one fits into a professional's day-to-day work. Seeing
+            them demonstrated side by side made clear how much of the Microsoft suite goes
+            unused day to day, and how much of it could be put toward staying on top of our
+            professional game.
+          </p>
+          <p class="takeaway">
+            From this session I took away the importance of having a structured workflow and
+            how I can use tools such as Microsoft Teams, Outlook and OneDrive to organize my
+            work and schedule to be on top of everything.
+          </p>
+        </li>
+
+        <li class="card seminar">
+          <h3>Meg Kelly</h3>
+          <span class="date">June 19, 2026</span>
+          <p class="profession">CliftonStrengths Assessment</p>
+          <p class="takeaway">
+            The talk given by Meg Kelly was a great insight into how I perceived my strengths
+            and weaknesses. This seminar made me rethink how I go about evaluating myself and
+            made me focus on developing my top strengths instead of trying to eliminate my
+            weaknesses. Through this session, I learned what my top strengths are and how I
+            could best utilize them together to achieve progress.
+          </p>
+          <p class="takeaway">
+            What I learned from this seminar has been guiding me to use my identified
+            strengths as a tool to tailor my goals and approaches in a way that best fits my
+            abilities.
+          </p>
+
+          <!-- My CliftonStrengths Top 5, colour-coded by Gallup domain:
+               purple = Executing, green = Strategic Thinking. (The other two
+               domains, Influencing and Relationship Building, aren't used
+               here — none of my top 5 fall into them.) -->
+          <div class="seminar-extra">
+            <h4 class="label">My Top 5 CliftonStrengths</h4>
+            <ul class="strengths-list">
+              <li class="strength strength--executing">
+                <span class="strength-name"><strong>1. Achiever</strong></span>
+                <p>I work hard and have great stamina, taking real satisfaction in being busy
+                  and productive.</p>
+              </li>
+              <li class="strength strength--executing">
+                <span class="strength-name"><strong>2. Focus</strong></span>
+                <p>I set a direction, follow through, and make the corrections needed to stay
+                  on track.</p>
+              </li>
+              <li class="strength strength--executing">
+                <span class="strength-name"><strong>3. Restorative</strong></span>
+                <p>I am skilled at identifying what's wrong and figuring out how to fix it.</p>
+              </li>
+              <li class="strength strength--executing">
+                <span class="strength-name"><strong>4. Discipline</strong></span>
+                <p>I thrive on routine and structure, and bring order to the world around me.</p>
+              </li>
+              <li class="strength strength--strategic">
+                <span class="strength-name"><strong>5. Analytical</strong></span>
+                <p>I search for reasons and causes, weighing all the factors that could affect
+                  a situation.</p>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="card seminar">
+          <h3>Dr. Sean Cain</h3>
+          <span class="date">August 6, 2026</span>
+          <p class="profession">Handling Difficult Conversations</p>
+          <p class="takeaway">
+            Dr. Cain, who is an emergency room physician, talked to us about what it is like to
+            be in the ER as a physician and how to handle the pressure and strain of the
+            environment. He took us through what it takes to be an expert at handling stressful
+            situations, and the concept always came back to being able to handle difficult and
+            hard conversations.
+          </p>
+          <p class="takeaway">
+            As someone who deals with individuals in high distress every day, Dr. Cain explained
+            the importance of having the skillset to speak to individuals in a manner that
+            comforts them and makes them feel understood and heard. He noted that sometimes the
+            easiest way to make someone who is stressed and under duress calm down is to make
+            them feel heard and understood, even if you cannot provide immediate help to the
+            individual.
+          </p>
+          <p class="takeaway">
+            Dr. Cain also taught us the 5 key clinical practices that help foster better
+            connection with patients.
+          </p>
+
+          <div class="seminar-extra">
+            <ol class="practice-list">
+              <li>Familiarize yourself with the patient's condition, with the intent to help them</li>
+              <li>Be a good listener</li>
+              <li>Acknowledge the patient's views on what is causing them the most concern</li>
+              <li>Make a connection with the patient's current situation</li>
+              <li>Be aware of the patient's emotions</li>
+            </ol>
+          </div>
+
+          <p class="takeaway">
+            These characteristics could also be translated into day-to-day interactions with
+            individuals who are feeling down and stressed, and Dr. Cain's talk about these
+            skills made me evaluate how I can improve these skills in myself to better
+            understand and have difficult conversations and help people in stressful times.
+          </p>
+        </li>
+
+      </ul>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== SITE FOOTER (repeated on every page) ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span data-year>2026</span> Parsa Bemani</p>
+    <p>Built with plain HTML, CSS &amp; JavaScript.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seminars — Parsa Bemani</title>
-  <meta name="description" content="Seminars from my Masters program, in two blocks: the Fall 2026 Career Development and Communication Skills course, and the Summer 2026 Friday seminar series.">
+  <meta name="description" content="Seminars from my Masters program: the Fall 2026 Career Development and Communication Skills course, and the Summer 2026 Friday seminar series.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -95,182 +95,74 @@
         <span aria-current="page">Seminars</span>
       </nav>
 
-      <p class="eyebrow">Seminar series</p>
       <h1>Seminars</h1>
-      <p class="lede">
-        Talks from guest speakers across two blocks of the program &mdash; the Friday seminar
-        series over the summer, and the Career Development and Communication Skills course from
-        the fall.
-      </p>
-      <!-- Jump links to the two blocks below (Fall sits first, as the newest). -->
-      <div class="btn-row" style="margin-top:1.4rem;">
-        <a class="btn" href="#fall">Fall 2026 &darr;</a>
-        <a class="btn btn--ghost" href="#summer">Summer 2026 &darr;</a>
-      </div>
     </div>
   </div>
 
-  <!-- ======================= FALL BLOCK =======================
-       The two-term seminar course (Career Development and Communication
-       Skills) has its own page under /courses/, linked from here rather
-       than from the Courses menu. Fall seminar write-ups can go in a
-       <ul class="seminar-list"> here, using the same entry markup as the
-       Summer block.
-       ========================================================== -->
-  <section class="section" id="fall">
-    <div class="container">
-      <p class="eyebrow">Fall 2026</p>
-      <h2>Career Development and Communication Skills</h2>
-      <p>
-        From the fall, a two-term seminar course has me attending research seminars hosted
-        across the Schulich School of Medicine &amp; Dentistry and the wider biomedical
-        community, and reflecting on how each speaker presented their work.
-      </p>
-      <div class="edu-actions">
-        <a class="btn" href="courses/career-development.html">See the course &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= SUMMER BLOCK =======================
-       Each entry is one <li class="seminar">. To add a talk, copy an entry
-       and fill in the four parts: name, profession/title, date, and a
-       one-line takeaway.
+  <!-- ======================= TERM CHOOSER =======================
+       Two large cards, newest first, built on the same .uni-card pattern
+       as the Education page. Each whole card is one <a>. Instead of a logo
+       image, the banner is a coloured strip with a small icon
+       (.term-banner in css/style.css, section 16).
+         Fall   -> courses/career-development.html (the seminar course)
+         Summer -> seminars-summer.html (the Friday seminar series)
        ============================================================ -->
-  <section class="section section--alt" id="summer">
+  <section class="section">
     <div class="container">
-      <p class="eyebrow">Summer 2026</p>
-      <h2>Friday seminar series</h2>
-      <p>
-        Every Friday we had talks delivered by guest speakers in different professions. We were
-        given amazing insight into tools for professionalism, different careers and other
-        expert views.
-      </p>
 
-      <ul class="seminar-list" style="margin-top:1.5rem;">
+      <div class="uni-grid">
 
-        <li class="card seminar">
-          <h3>Dr. Campbell &amp; Dr. Wood</h3>
-          <span class="date">June 12, 2026</span>
-          <p class="profession">Microsoft Suite</p>
-          <p class="takeaway">
-            This seminar was given by Dr. Campbell and Dr. Wood, who took us through a master
-            class on using the different tools at our disposal through Microsoft. This seminar
-            stood out because it taught me new tools and ways to become more professional. I
-            learned in this session that the little details are what can make me stand out
-            among my peers. From generating a clean and formatted CV to drafting an email with
-            a professional signature, I learned many new ways to become more professional by
-            using every tool available to me.
-          </p>
-          <p class="takeaway">
-            The session walked us through the different Microsoft tools and apps in detail,
-            covering features in Word, Excel, Teams, Outlook and OneDrive that I hadn't used
-            before, and showing how each one fits into a professional's day-to-day work. Seeing
-            them demonstrated side by side made clear how much of the Microsoft suite goes
-            unused day to day, and how much of it could be put toward staying on top of our
-            professional game.
-          </p>
-          <p class="takeaway">
-            From this session I took away the importance of having a structured workflow and
-            how I can use tools such as Microsoft Teams, Outlook and OneDrive to organize my
-            work and schedule to be on top of everything.
-          </p>
-        </li>
+        <!-- ---------- Fall ---------- -->
+        <a class="uni-card term-card--fall" href="courses/career-development.html">
+          <div class="term-banner" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 15c-4.5 0-7.5-3.5-7.5-8.5 2.5 0 4.5.8 5.8 2.3C11 6 11.5 4.3 12 3c.5 1.3 1 3 1.7 5.8 1.3-1.5 3.3-2.3 5.8-2.3 0 5-3 8.5-7.5 8.5z"/></svg>
+          </div>
 
-        <li class="card seminar">
-          <h3>Meg Kelly</h3>
-          <span class="date">June 19, 2026</span>
-          <p class="profession">CliftonStrengths Assessment</p>
-          <p class="takeaway">
-            The talk given by Meg Kelly was a great insight into how I perceived my strengths
-            and weaknesses. This seminar made me rethink how I go about evaluating myself and
-            made me focus on developing my top strengths instead of trying to eliminate my
-            weaknesses. Through this session, I learned what my top strengths are and how I
-            could best utilize them together to achieve progress.
-          </p>
-          <p class="takeaway">
-            What I learned from this seminar has been guiding me to use my identified
-            strengths as a tool to tailor my goals and approaches in a way that best fits my
-            abilities.
-          </p>
+          <div class="uni-card-body">
+            <h2 class="uni-name">Fall 2026</h2>
+            <p class="uni-faculty">Seminar series course</p>
 
-          <!-- My CliftonStrengths Top 5, colour-coded by Gallup domain:
-               purple = Executing, green = Strategic Thinking. (The other two
-               domains, Influencing and Relationship Building, aren't used
-               here — none of my top 5 fall into them.) -->
-          <div class="seminar-extra">
-            <h4 class="label">My Top 5 CliftonStrengths</h4>
-            <ul class="strengths-list">
-              <li class="strength strength--executing">
-                <span class="strength-name"><strong>1. Achiever</strong></span>
-                <p>I work hard and have great stamina, taking real satisfaction in being busy
-                  and productive.</p>
-              </li>
-              <li class="strength strength--executing">
-                <span class="strength-name"><strong>2. Focus</strong></span>
-                <p>I set a direction, follow through, and make the corrections needed to stay
-                  on track.</p>
-              </li>
-              <li class="strength strength--executing">
-                <span class="strength-name"><strong>3. Restorative</strong></span>
-                <p>I am skilled at identifying what's wrong and figuring out how to fix it.</p>
-              </li>
-              <li class="strength strength--executing">
-                <span class="strength-name"><strong>4. Discipline</strong></span>
-                <p>I thrive on routine and structure, and bring order to the world around me.</p>
-              </li>
-              <li class="strength strength--strategic">
-                <span class="strength-name"><strong>5. Analytical</strong></span>
-                <p>I search for reasons and causes, weighing all the factors that could affect
-                  a situation.</p>
-              </li>
+            <p class="uni-degree">Career Development and Communication Skills</p>
+            <p class="uni-detail">Research seminars across Schulich and the wider biomedical
+               community, with a reflection on how each speaker presented their work.</p>
+
+            <ul class="uni-facts">
+              <li>Fall &ndash; Winter</li>
+              <li>Two-term course</li>
             </ul>
+
+            <p class="uni-status"><span class="chip">In progress</span></p>
+
+            <span class="uni-more">View the course &rarr;</span>
           </div>
-        </li>
+        </a>
 
-        <li class="card seminar">
-          <h3>Dr. Sean Cain</h3>
-          <span class="date">August 6, 2026</span>
-          <p class="profession">Handling Difficult Conversations</p>
-          <p class="takeaway">
-            Dr. Cain, who is an emergency room physician, talked to us about what it is like to
-            be in the ER as a physician and how to handle the pressure and strain of the
-            environment. He took us through what it takes to be an expert at handling stressful
-            situations, and the concept always came back to being able to handle difficult and
-            hard conversations.
-          </p>
-          <p class="takeaway">
-            As someone who deals with individuals in high distress every day, Dr. Cain explained
-            the importance of having the skillset to speak to individuals in a manner that
-            comforts them and makes them feel understood and heard. He noted that sometimes the
-            easiest way to make someone who is stressed and under duress calm down is to make
-            them feel heard and understood, even if you cannot provide immediate help to the
-            individual.
-          </p>
-          <p class="takeaway">
-            Dr. Cain also taught us the 5 key clinical practices that help foster better
-            connection with patients.
-          </p>
-
-          <div class="seminar-extra">
-            <ol class="practice-list">
-              <li>Familiarize yourself with the patient's condition, with the intent to help them</li>
-              <li>Be a good listener</li>
-              <li>Acknowledge the patient's views on what is causing them the most concern</li>
-              <li>Make a connection with the patient's current situation</li>
-              <li>Be aware of the patient's emotions</li>
-            </ol>
+        <!-- ---------- Summer ---------- -->
+        <a class="uni-card term-card--summer" href="seminars-summer.html">
+          <div class="term-banner" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
           </div>
 
-          <p class="takeaway">
-            These characteristics could also be translated into day-to-day interactions with
-            individuals who are feeling down and stressed, and Dr. Cain's talk about these
-            skills made me evaluate how I can improve these skills in myself to better
-            understand and have difficult conversations and help people in stressful times.
-          </p>
-        </li>
+          <div class="uni-card-body">
+            <h2 class="uni-name">Summer 2026</h2>
+            <p class="uni-faculty">Friday seminar series</p>
 
-      </ul>
+            <p class="uni-degree">Guest speakers from different professions</p>
+            <p class="uni-detail">Talks on professionalism, careers and expert views, from
+               Microsoft tools to handling difficult conversations.</p>
+
+            <ul class="uni-facts">
+              <li>June &ndash; August 2026</li>
+              <li>3 seminars</li>
+            </ul>
+
+            <p class="uni-status"><span class="chip">Complete</span></p>
+
+            <span class="uni-more">View the seminars &rarr;</span>
+          </div>
+        </a>
+
+      </div>
 
     </div>
   </section>

@@ -2034,7 +2034,21 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 }
 .evolution .card p:not(.label) { margin-bottom: 0; }
 
-#m1, #m2, #m3, #fall, #summer { scroll-margin-top: 130px; }
+#m1, #m2, #m3 { scroll-margin-top: 130px; }
+
+/* Seminars chooser: reuses .uni-card (section 9) with an icon strip in
+   place of a logo banner. Each card sets its own --uni colour. */
+.term-card--fall   { --uni: var(--accent-dark); }
+.term-card--summer { --uni: var(--accent); }
+.term-banner {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  background: var(--uni);
+  color: #fff;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.term-banner svg { width: 56px; height: 56px; }
 
 /* Poster showcase: the image on the left, the description on the right.
    Stacks on phones (see the 640px block in section 15). */
