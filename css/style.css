@@ -1067,25 +1067,32 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .doc-viewer-toggle:hover { background: var(--accent-soft); }
 .doc-viewer-bar a { font-weight: 600; }
 
-/* Community Research Ethics: a shield over three participants, pulsing. */
-.artifact-graphic--shield { width: 56px; height: 60px; }
-.artifact-graphic-shield {
-  transform-origin: 28px 27px;
-  animation: artifact-shield-pulse 3.2s ease-in-out infinite;
+/* Community Research Ethics: three boxes on a clipboard get ticked in
+   turn (one per ethical consideration), hold, then clear and repeat. */
+.artifact-graphic--checklist { width: 48px; height: 60px; }
+.artifact-graphic-check {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  animation: artifact-check-tick 4.5s ease-in-out infinite;
 }
-@keyframes artifact-shield-pulse {
-  0%, 100% { transform: scale(1);    fill-opacity: 0.12; }
-  50%      { transform: scale(1.06); fill-opacity: 0.24; }
+.artifact-graphic-check:nth-child(2) { animation-delay: 0.5s; }
+.artifact-graphic-check:nth-child(3) { animation-delay: 1s; }
+@keyframes artifact-check-tick {
+  0%       { stroke-dashoffset: 12; opacity: 1; }
+  12%, 75% { stroke-dashoffset: 0;  opacity: 1; }
+  88%      { stroke-dashoffset: 0;  opacity: 0; }
+  100%     { stroke-dashoffset: 12; opacity: 0; }
 }
 
-/* GMO debate: a seedling whose leaves sway in turn. */
-.artifact-graphic--sprout { width: 48px; height: 60px; }
-.artifact-graphic-leaf { animation: artifact-leaf-sway 3s ease-in-out infinite; }
-.artifact-graphic-leaf--l { transform-origin: 24px 34px; }
-.artifact-graphic-leaf--r { transform-origin: 24px 28px; animation-delay: 1.5s; }
-@keyframes artifact-leaf-sway {
+/* GMO debate: a woolly mammoth (de-extinction) slowly swaying its trunk. */
+.artifact-graphic--mammoth { width: 60px; height: 52px; }
+.artifact-graphic-trunk {
+  transform-origin: 13px 30px;
+  animation: artifact-trunk-sway 3.2s ease-in-out infinite;
+}
+@keyframes artifact-trunk-sway {
   0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-9deg); }
+  50%      { transform: rotate(14deg); }
 }
 
 .slideshow-count {
