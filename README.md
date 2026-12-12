@@ -19,7 +19,7 @@ looking-ahead.html    Upcoming Works — the clinical rotation (also "Clinical" 
 contact.html          Email, university address, LinkedIn / CV
 
 masters.html          Masters hub — reached from Education > "More information"
-  lab-bootcamp.html     Basic science rotation — two timelines, one per wet-lab
+  lab-bootcamp.html     Lab skills training (summer) — two timelines, one per wet-lab
                         technique track (RT-qPCR, Western Blot)
   capstone.html         Parkinson's capstone, organised by milestone (M1–M3), with
                         how the wicked problem changed between milestones
