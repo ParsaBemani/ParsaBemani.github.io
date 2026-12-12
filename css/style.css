@@ -1084,15 +1084,14 @@ a.card { display: block; color: inherit; text-decoration: none; }
   100%     { stroke-dashoffset: 12; opacity: 0; }
 }
 
-/* GMO debate: a woolly mammoth (de-extinction) slowly swaying its trunk. */
-.artifact-graphic--mammoth { width: 60px; height: 52px; }
-.artifact-graphic-trunk {
-  transform-origin: 13px 27px;
-  animation: artifact-trunk-sway 3.2s ease-in-out infinite;
-}
-@keyframes artifact-trunk-sway {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(14deg); }
+/* GMO debate: a dire wolf howling; two sound arcs ripple out in turn. */
+.artifact-graphic--wolf { width: 72px; height: 74px; }
+.artifact-graphic-howl { animation: artifact-howl 2.4s ease-out infinite; opacity: 0; }
+.artifact-graphic-howl + .artifact-graphic-howl { animation-delay: 0.4s; }
+@keyframes artifact-howl {
+  0%       { opacity: 0; }
+  25%, 55% { opacity: 1; }
+  85%, 100% { opacity: 0; }
 }
 
 .slideshow-count {
@@ -2441,6 +2440,7 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .artifact-graphic-howl { animation: none; opacity: 1; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
