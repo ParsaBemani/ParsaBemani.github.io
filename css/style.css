@@ -1111,6 +1111,41 @@ a.card { display: block; color: inherit; text-decoration: none; }
   to { transform: rotate(360deg); }
 }
 
+/* Concise Writing: the long lines of a paragraph trim back, then return. */
+.artifact-graphic--concise { width: 56px; height: 48px; }
+.artifact-graphic-line {
+  transform-origin: 8px 50%;
+  transform-box: fill-box;
+  animation: artifact-line-trim 3.6s ease-in-out infinite;
+}
+.artifact-graphic-line:nth-of-type(4) { animation-delay: 0.4s; }
+@keyframes artifact-line-trim {
+  0%, 100% { transform: scaleX(1); }
+  45%, 65% { transform: scaleX(0.55); }
+}
+
+/* Letters of Intent: the letter lifts out of the envelope and settles back. */
+.artifact-graphic--letter { width: 56px; height: 48px; }
+.artifact-graphic-notepage {
+  animation: artifact-letter-lift 4s ease-in-out infinite;
+}
+@keyframes artifact-letter-lift {
+  0%, 100% { transform: translateY(6px); }
+  40%, 70% { transform: translateY(-3px); }
+}
+
+/* Research seminar: a pointer dot travels along the slide's trend line. */
+.artifact-graphic--talk { width: 56px; height: 48px; }
+.artifact-graphic-pointer-dot {
+  offset-path: path("M13 26 L22 17 L29 23 L41 11");
+  offset-rotate: 0deg;
+  animation: artifact-pointer-travel 4.5s ease-in-out infinite;
+}
+@keyframes artifact-pointer-travel {
+  0%, 8%    { offset-distance: 0%; }
+  60%, 100% { offset-distance: 100%; }
+}
+
 /* Critical appraisal: a magnifier sweeps across the bars and back. */
 .artifact-graphic--appraise { width: 56px; height: 56px; }
 .artifact-graphic-lens {
