@@ -1036,6 +1036,9 @@ a.card { display: block; color: inherit; text-decoration: none; }
   overscroll-behavior: contain;
 }
 .doc-viewer.is-expanded .doc-viewer-pages { max-height: none; }
+/* Posters: use the full width of the card so the small text stays legible. */
+.doc-viewer--wide { max-width: none; }
+.doc-viewer--wide .doc-viewer-pages { max-height: 640px; }
 .doc-viewer-pages:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .doc-viewer-pages img {
   display: block;
