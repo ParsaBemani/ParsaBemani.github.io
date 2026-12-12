@@ -1620,6 +1620,7 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
   margin-bottom: 0.3rem;
 }
 .timeline .what { font-size: 0.93rem; color: var(--ink-soft); }
+.timeline--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* Reference list */
 .references {
@@ -1984,13 +1985,16 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
-  animation: pathway-travel 4.5s ease-in-out infinite;
+  animation: pathway-travel 12s ease-in-out infinite;
 }
+/* One trip takes about 5s, then the dot fades out at PSSO and rests for
+   about 6s before it reappears at the clinic, so it doesn't loop non-stop. */
 @keyframes pathway-travel {
-  0%, 10%   { left: 16.66%; opacity: 1; }
-  45%, 55%  { left: 50%; }
-  90%       { left: 83.33%; opacity: 1; }
-  100%      { left: 83.33%; opacity: 0; }
+  0%        { left: 16.66%; opacity: 0; }
+  4%, 8%    { left: 16.66%; opacity: 1; }
+  22%, 27%  { left: 50%; opacity: 1; }
+  42%, 46%  { left: 83.33%; opacity: 1; }
+  52%, 100% { left: 83.33%; opacity: 0; }
 }
 .pathway > li { max-width: none; position: relative; text-align: center; }
 .pathway-node {
@@ -2030,7 +2034,32 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 }
 .evolution .card p:not(.label) { margin-bottom: 0; }
 
-#m1, #m2, #m3 { scroll-margin-top: 130px; }
+#m1, #m2, #m3, #fall, #summer { scroll-margin-top: 130px; }
+
+/* Poster showcase: the image on the left, the description on the right.
+   Stacks on phones (see the 640px block in section 15). */
+.poster-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.poster-feature figure { margin: 0; }
+.poster-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.poster-feature figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
 
 /* Eyebrow above a section heading (same look as the page-head one) */
 .section .eyebrow {
@@ -2185,6 +2214,8 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
   .steps { grid-template-columns: 1fr; }
   .pathway { grid-template-columns: 1fr; gap: 1.75rem; }
   .pathway::before, .pathway::after { display: none; }
+  .poster-feature { grid-template-columns: 1fr; }
+  .poster-feature figure { max-width: 320px; margin: 0 auto; }
   .evolution { grid-template-columns: 1fr; }
   .evolution-arrow { justify-self: center; transform: rotate(90deg); }
 }

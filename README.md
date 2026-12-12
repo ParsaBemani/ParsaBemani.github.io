@@ -25,7 +25,7 @@ masters.html          Masters hub — reached from Education > "More information
                         how the wicked problem changed between milestones
   basic-science-rotation.html  Basic science rotation — the EEG knowledge base
   community-rotation.html      Community rotation with PSSO
-  seminars.html         Friday seminar series entries + link to the 9701 course
+  seminars.html         Seminars in two blocks: Fall (career-development course link) + Summer (Friday series)
   courses/
     sci-comm.html       Scientific Communication + instructor thank-you
     ethics.html         Academic Integrity
