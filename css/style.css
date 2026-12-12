@@ -1084,14 +1084,14 @@ a.card { display: block; color: inherit; text-decoration: none; }
   100%     { stroke-dashoffset: 12; opacity: 0; }
 }
 
-/* GMO debate: a dire wolf howling; two sound arcs ripple out in turn. */
-.artifact-graphic--wolf { width: 72px; height: 74px; }
-.artifact-graphic-howl { animation: artifact-howl 2.4s ease-out infinite; opacity: 0; }
-.artifact-graphic-howl + .artifact-graphic-howl { animation-delay: 0.4s; }
-@keyframes artifact-howl {
-  0%       { opacity: 0; }
-  25%, 55% { opacity: 1; }
-  85%, 100% { opacity: 0; }
+/* GMO debate: a seedling whose leaves sway in turn. */
+.artifact-graphic--sprout { width: 48px; height: 60px; }
+.artifact-graphic-leaf { animation: artifact-leaf-sway 3s ease-in-out infinite; }
+.artifact-graphic-leaf--l { transform-origin: 24px 34px; }
+.artifact-graphic-leaf--r { transform-origin: 24px 28px; animation-delay: 1.5s; }
+@keyframes artifact-leaf-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-9deg); }
 }
 
 .slideshow-count {
@@ -2440,7 +2440,6 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .artifact-graphic-howl { animation: none; opacity: 1; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
