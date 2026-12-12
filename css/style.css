@@ -1084,6 +1084,28 @@ a.card { display: block; color: inherit; text-decoration: none; }
   100%     { stroke-dashoffset: 12; opacity: 0; }
 }
 
+/* Model organism talk: a lab mouse flicking its tail. */
+.artifact-graphic--mouse { width: 64px; height: 48px; }
+.artifact-graphic-tail {
+  transform-origin: 51px 33px;
+  animation: artifact-tail-flick 2.6s ease-in-out infinite;
+}
+@keyframes artifact-tail-flick {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(-14deg); }
+  60%      { transform: rotate(6deg); }
+}
+
+/* Reproducibility essays: two arrows slowly circling a check mark. */
+.artifact-graphic--replicate { width: 56px; height: 56px; }
+.artifact-graphic-cycle {
+  transform-origin: 28px 28px;
+  animation: artifact-cycle-spin 6s linear infinite;
+}
+@keyframes artifact-cycle-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* GMO debate: a seedling whose leaves sway in turn. */
 .artifact-graphic--sprout { width: 48px; height: 60px; }
 .artifact-graphic-leaf { animation: artifact-leaf-sway 3s ease-in-out infinite; }

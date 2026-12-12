@@ -126,15 +126,148 @@
 
   <!-- ======================= ePORTFOLIO ARTIFACTS =======================
        Same artifact-card markup as the other course pages (styles in
-       section 10 of css/style.css). Replace the TO DO block with
-       <ol class="artifact-list"> ... </ol> once the pieces are chosen.
+       section 10 of css/style.css). To add a piece, copy a whole
+       <li class="artifact"> block and bump .artifact-num.
        ==================================================================== -->
   <section class="section section--alt">
     <div class="container">
       <h2>Selected work</h2>
-      <div class="todo">
-        <p>Selected work for this course is still to be chosen.</p>
-      </div>
+
+      <ol class="artifact-list">
+
+        <li class="artifact">
+          <span class="artifact-num" aria-hidden="true">01</span>
+          <div class="artifact-body">
+            <p class="artifact-kind">Group Presentation &amp; Poster</p>
+            <h3>The Laboratory Mouse: A Model for Understanding Human Disease</h3>
+
+            <!-- VISUAL: the group poster in the scrollable viewer (.doc-viewer,
+                 css/style.css section 10; js/main.js section 7). Teammates'
+                 names are covered in this copy of the poster. -->
+            <div class="doc-viewer" data-doc-viewer>
+              <div class="doc-viewer-pages" tabindex="0" aria-label="Our group poster on the laboratory mouse">
+                <img src="../images/courses/designing-research/mouse-model-poster.jpg" width="1545" height="1999" loading="lazy"
+                     alt="Poster titled 'The Laboratory Mouse: A Model for Understanding Human Disease'. It covers the mouse's genetic similarity to humans, its subspecies and genetic manipulation methods, a brief history of mouse research, disease models of ALS and optogenetics as methods, future directions, and the advantages and limitations of mouse models.">
+              </div>
+              <div class="doc-viewer-bar">
+                <span class="doc-viewer-hint">Poster &middot; scroll to view</span>
+                <button type="button" class="doc-viewer-toggle" aria-expanded="false">Expand</button>
+                <a href="../images/courses/designing-research/mouse-model-poster.jpg" target="_blank"
+                   rel="noopener noreferrer">Open full size &rarr;</a>
+              </div>
+            </div>
+
+            <p class="label">What was done</p>
+            <p>
+              In a group of four, we presented the laboratory mouse, <em>Mus musculus</em>, as a
+              model organism, and summarized our talk in a poster. We covered what makes the mouse
+              useful (about 85% genetic similarity to humans, generations of 9&ndash;11 weeks, and
+              tools such as knockout, knock-in, transgenic and CRISPR/Cas9 mice), its history in
+              biomedical research, and two examples in depth: the rNLS8 mouse model of ALS, where
+              switching a mutant form of TDP-43 on and off caused and then reversed motor neuron
+              loss, and optogenetics, used to show how orexin neurons inhibit sleep-promoting
+              neurons. We closed with the model&rsquo;s advantages, limitations and future
+              directions, such as genetically diverse and humanized mice.
+            </p>
+
+            <p class="label">Why</p>
+            <p>
+              The aim was to evaluate a model system the way a researcher choosing one would:
+              what questions it can answer well, and where its findings stop translating to
+              humans.
+            </p>
+
+            <p class="label">What I learned</p>
+            <p>
+              The main lesson, which became the message of our poster, is that a model can
+              reproduce a disease mechanism accurately without predicting treatment success in
+              humans. Mice are strong for studying mechanisms, but species differences, inbred
+              strains and controlled environments mean their findings still need to be validated
+              for human relevance.
+            </p>
+          </div>
+
+          <!-- Decorative only: a lab mouse flicking its tail. Hidden on
+               narrow screens (see css/style.css section 10). -->
+          <div class="artifact-graphic artifact-graphic--mouse" aria-hidden="true">
+            <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="artifact-graphic-tail" d="M51 33 C58 34 60 26 56 22 C53 19 57 14 61 16"/>
+                <path d="M6 31 C10 24 16 18 26 16 C40 14 52 22 52 32 C52 36 49 38 45 38 H14 C10 38 7 35 6 31 Z"
+                      fill="currentColor" fill-opacity="0.14"/>
+                <circle cx="22" cy="15" r="6" style="fill: var(--bg)"/>
+                <circle cx="22" cy="15" r="6" fill="currentColor" fill-opacity="0.14"/>
+                <path d="M8 30 l-5 -2 M8 32 l-5 1"/>
+                <path d="M20 38 v3 M40 38 v3"/>
+              </g>
+              <circle cx="15" cy="26" r="1.3" fill="currentColor"/>
+              <circle cx="6.6" cy="31" r="1.3" fill="currentColor"/>
+            </svg>
+          </div>
+        </li>
+
+        <li class="artifact">
+          <span class="artifact-num" aria-hidden="true">02</span>
+          <div class="artifact-body">
+            <p class="artifact-kind">Essays</p>
+            <h3>The Reproducibility Crisis</h3>
+
+            <p class="label">What was done</p>
+            <p>
+              I wrote two short essays on the reproducibility crisis. In the first, as the Dean of
+              a medical school, I set five mandatory guidelines for its basic and clinical
+              departments: pre-registering every hypothesis-testing study; requiring
+              randomization, blinding and power calculations; depositing raw data in a public
+              repository; having major results replicated by an independent investigator before
+              they are announced; and counting reproducibility in promotion and tenure. In the
+              second, as a consultant, I recommended five cultural changes: making it normal to
+              admit uncertainty, judging researchers by the quality of their studies rather than
+              paper counts, separating the people who collect data from those who analyze it,
+              sharing raw data and failed methods between labs, and writing up negative results.
+            </p>
+
+            <p class="label">Why</p>
+            <p>
+              Much of what is published cannot be confirmed by other labs: when Amgen tried to
+              repeat 53 landmark preclinical cancer studies, only six held up. The assignment
+              asked us to tackle the problem from two directions: the rules an institution can
+              set from the top, and the everyday habits of its research culture.
+            </p>
+
+            <p class="label">What I learned</p>
+            <p>
+              Writing both essays showed me that reproducibility problems rarely come from a few
+              careless researchers. They come from incentives and habits shared across an
+              institution, such as pressure to publish and the burying of negative results, so
+              rules only work when the culture changes with them. I also learned that these fixes
+              have a cost, like fewer positive results and fewer publications, which an
+              institution has to be willing to accept.
+            </p>
+
+            <div class="edu-actions">
+              <a class="btn btn--ghost" href="../files/bemani-reproducibility-crisis-essays.pdf"
+                 target="_blank" rel="noopener noreferrer">Read the essays (PDF) &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Decorative only: two arrows circling a check mark, a nod to
+               repeating a result until it holds. Hidden on narrow screens. -->
+          <div class="artifact-graphic artifact-graphic--replicate" aria-hidden="true">
+            <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <g class="artifact-graphic-cycle">
+                  <path d="M28 12 A16 16 0 0 1 44 28"/>
+                  <path d="M40 24 L44 28 L48 24"/>
+                  <path d="M28 44 A16 16 0 0 1 12 28"/>
+                  <path d="M8 32 L12 28 L16 32"/>
+                </g>
+                <path d="M21 28 l5 5 l9 -10" stroke-width="2.2"/>
+              </g>
+            </svg>
+          </div>
+        </li>
+
+      </ol>
     </div>
   </section>
 
