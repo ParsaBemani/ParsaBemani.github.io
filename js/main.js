@@ -191,8 +191,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var current = function () {
       return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
     };
-    var update = function () {
-      var i = current();
+    var update = function (target) {
+      var i = typeof target === 'number' ? target : current();
       if (count) { count.textContent = (i + 1) + ' / ' + slides.length; }
       if (prev) { prev.disabled = i <= 0; }
       if (next) { next.disabled = i >= slides.length - 1; }
@@ -200,6 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var go = function (dir) {
       var i = Math.min(Math.max(current() + dir, 0), slides.length - 1);
       track.scrollTo({ left: i * track.clientWidth });
+      update(i);
     };
 
     [prev, next].forEach(function (btn) {
@@ -211,8 +212,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
     });
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); });
-    window.addEventListener('resize', update);
+    track.addEventListener('scroll', function () { update(); });
+    window.addEventListener('resize', function () { update(); });
     update();
   });
 
