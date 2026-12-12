@@ -480,6 +480,7 @@ hr {
 .subnav-menu > li { max-width: none; }
 .subnav-menu a {
   display: block;
+  white-space: nowrap;      /* keep each course name on one line */
   padding: 0.45rem 0.6rem;
   font-size: 0.9rem;
   color: var(--ink-soft);
@@ -702,6 +703,19 @@ a.card { display: block; color: inherit; text-decoration: none; }
   align-items: center;
 }
 .about-intro h2 { margin-top: 0; }
+
+/* Portrait (home hero + About intro). No photo yet: the grids collapse to
+   one column until an <img class="hero-photo"> / <img class="about-photo">
+   is added, so there's no empty gap where the photo will go. */
+.hero-inner:not(:has(> .hero-photo)),
+.about-intro:not(:has(> .about-photo)) { grid-template-columns: 1fr; }
+.hero-photo, .about-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
 
 /* --- Involvement page: volunteering / extracurricular entries ---
    Same shape as the education entries: title + role on the left,
@@ -927,6 +941,88 @@ a.card { display: block; color: inherit; text-decoration: none; }
 /* Explicit so a third flex child (.artifact-graphic) can sit to its
    right without the body getting squeezed to fit-content width. */
 .artifact-body { flex: 1 1 auto; min-width: 0; }
+
+/* --- Work visual: a small swipeable slideshow under each artifact title ---
+   The track is a horizontal scroll-snap strip, so touch swipes and
+   trackpad scrolls work natively; the arrow buttons and the counter are
+   wired up in js/main.js (section 6). Each slide is 16:9. A slide holds
+   either an <img> or, until one is added, a dashed .slide-placeholder. */
+.slideshow {
+  position: relative;
+  max-width: 560px;
+  margin: 0.9rem 0 0.4rem;
+}
+.slideshow-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+.slideshow-track::-webkit-scrollbar { display: none; }
+.slideshow-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.slideshow-track > .slide {
+  flex: 0 0 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  scroll-snap-align: start;
+}
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.slide-placeholder {
+  display: grid;
+  place-content: center;
+  gap: 0.2rem;
+  margin: 0.6rem;
+  border: 1px dashed var(--accent-line);
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--ink-faint);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  box-sizing: border-box;
+  height: calc(100% - 1.2rem);
+}
+.slide-placeholder span { font-size: 0.78rem; font-weight: 400; }
+.slideshow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.slideshow-btn {
+  display: grid;
+  place-items: center;
+  width: 30px; height: 30px;
+  padding: 0;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent-dark);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.slideshow-btn:hover:not(:disabled) { background: var(--accent-soft); }
+.slideshow-btn:disabled { opacity: 0.35; cursor: default; }
+.slideshow-count {
+  min-width: 3.2em;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Closing takeaway under the artifact list */
 .artifact-closing {
@@ -2036,6 +2132,33 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
 
 #m1, #m2, #m3 { scroll-margin-top: 130px; }
 
+/* Rotation photos: text on the left, a 4:3 photo on the right (stacks on
+   phones, see section 15). Until a photo is added, the figure holds a
+   dashed .photo-slot-placeholder; swap it for an <img>. */
+.photo-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: 2.5rem;
+  align-items: center;
+}
+.photo-slot { margin: 0; }
+.photo-slot img,
+.photo-slot-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+.photo-slot img { object-fit: cover; box-shadow: var(--shadow-sm); }
+.photo-slot-placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--accent-line);
+  background: var(--bg-alt);
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+
 /* Seminars chooser: reuses .uni-card (section 9) with an icon strip in
    place of a logo banner. Each card sets its own --uni colour. */
 .term-card--fall   { --uni: var(--accent-dark); }
@@ -2229,6 +2352,8 @@ a.wheel-item:hover { background: rgba(255, 255, 255, 0.28); }
   .pathway { grid-template-columns: 1fr; gap: 1.75rem; }
   .pathway::before, .pathway::after { display: none; }
   .poster-feature { grid-template-columns: 1fr; }
+  .photo-split { grid-template-columns: 1fr; gap: 1.5rem; }
+  .photo-split .photo-slot { max-width: 420px; }
   .poster-feature figure { max-width: 320px; margin: 0 auto; }
   .evolution { grid-template-columns: 1fr; }
   .evolution-arrow { justify-self: center; transform: rotate(90deg); }

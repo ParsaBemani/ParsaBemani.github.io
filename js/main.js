@@ -9,6 +9,7 @@
    3. Masters section-nav dropdowns (Courses, Rotations)
    4. Courses wheel menu (home page and Masters hub)
    5. Footer year
+   6. Work slideshows (course pages)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -170,6 +171,49 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
+  });
+
+
+  /* ------------------------------------------------------------------
+     6. WORK SLIDESHOWS (course pages, Selected work)
+     The track scrolls natively (swipe / trackpad); this adds the arrow
+     buttons, the "2 / 5" counter, and left/right keys when it has focus.
+     ------------------------------------------------------------------ */
+
+  document.querySelectorAll('[data-slideshow]').forEach(function (show) {
+    var track = show.querySelector('.slideshow-track');
+    var slides = track ? track.children : [];
+    var count = show.querySelector('.slideshow-count');
+    var prev = show.querySelector('.slideshow-btn[data-dir="-1"]');
+    var next = show.querySelector('.slideshow-btn[data-dir="1"]');
+    if (!track || !slides.length) { return; }
+
+    var current = function () {
+      return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    };
+    var update = function () {
+      var i = current();
+      if (count) { count.textContent = (i + 1) + ' / ' + slides.length; }
+      if (prev) { prev.disabled = i <= 0; }
+      if (next) { next.disabled = i >= slides.length - 1; }
+    };
+    var go = function (dir) {
+      var i = Math.min(Math.max(current() + dir, 0), slides.length - 1);
+      track.scrollTo({ left: i * track.clientWidth });
+    };
+
+    [prev, next].forEach(function (btn) {
+      if (btn) {
+        btn.addEventListener('click', function () { go(Number(btn.dataset.dir)); });
+      }
+    });
+    track.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+    });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); });
+    window.addEventListener('resize', update);
+    update();
   });
 
 });
