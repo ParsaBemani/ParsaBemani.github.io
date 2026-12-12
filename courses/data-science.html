@@ -105,39 +105,88 @@
     <div class="container">
       <h2>About the course</h2>
       <p>
-        Every session was built around R and R Markdown, with code written and run together in
-        class. After the fundamentals, and Anscombe&rsquo;s quartet as a lesson in always
-        plotting your data, the course looked at what a p-value actually means. We saw why
-        running enough tests guarantees false positives, and how multiple-test correction and
-        power simulations deal with that. Conditional probability came next, worked through
-        sensitivity, specificity and prevalence. We used it to judge real claims: a published
-        blood test for telling bipolar disorder apart from depression, and a commercial cancer
-        screening test.
+        Every session was built to increase our knowledge of R, with code written and run
+        together in class. After the fundamentals, the course looked at what a p-value actually
+        means and how a dataset can show that. We saw why running enough tests guarantees false
+        positives, and how multiple-test correction and power simulations deal with that.
+        Conditional probability came next, worked through sensitivity, specificity and
+        prevalence. We used it to judge real claims: a published blood test for telling bipolar
+        disorder apart from depression, and a commercial cancer screening test.
       </p>
       <p>
-        The second half moved to multivariate data. It covered why sequencing data are
-        proportions rather than counts, and why that makes ordinary correlation misleading. We
-        then explored datasets with log-ratio transforms, PCA biplots and clustering, including
-        an RNA-seq dataset from yeast. The course ended with machine learning for classification
-        and prediction&mdash;decision trees, random forests, support vector machines and
-        gradient boosting&mdash;using training and test splits and cross-validation to keep
-        the models honest. Pre-readings included Dr. Gloor&rsquo;s own book on analysing
-        sequencing data as compositions.
+        The second half moved to multivariate data. We then explored datasets with log-ratio
+        transforms, PCA biplots and clustering. The course ended with machine learning for
+        classification and prediction, with a session focusing on cyber security and the future
+        of data science and statistical analysis with the development of AI.
       </p>
     </div>
   </section>
 
   <!-- ======================= ePORTFOLIO ARTIFACTS =======================
        Same artifact-card markup as the other course pages (styles in
-       section 10 of css/style.css). Replace the TO DO block with
-       <ol class="artifact-list"> ... </ol> once the pieces are chosen.
+       section 10 of css/style.css). To add a piece, copy a whole
+       <li class="artifact"> block and bump .artifact-num.
        ==================================================================== -->
   <section class="section section--alt">
     <div class="container">
       <h2>Selected work</h2>
-      <div class="todo">
-        <p>Selected work for this course is still to be chosen.</p>
-      </div>
+
+      <ol class="artifact-list">
+
+        <li class="artifact">
+          <span class="artifact-num" aria-hidden="true">01</span>
+          <div class="artifact-body">
+            <p class="artifact-kind">R Markdown Assignment</p>
+            <h3>Critical Appraisal of Castellarin et al. (2012)</h3>
+
+            <p class="label">What was done</p>
+            <p>
+              A data-focused appraisal of a highly cited paper reporting that
+              <em>Fusobacterium nucleatum</em> is enriched in colorectal tumours, read alongside
+              the Cancer Reproducibility Project&rsquo;s replication of it. I worked through the
+              paper&rsquo;s hypothesis, the confounders it did and did not control for, the
+              effect sizes behind its headline figures, and why the replication came out
+              differently. The assignment closed with a conditional probability exercise on
+              COVID rapid antigen tests, written and run in R.
+            </p>
+
+            <p class="label">What I learned</p>
+            <p>
+              Averages can be driven by a handful of extreme values: the paper&rsquo;s 415-fold
+              headline comes from measurements at the edge of detection, while the typical
+              patient showed about a threefold difference. The probability exercise made the same
+              point from the other direction, since the same positive test means 50% or 99%
+              depending only on who took it.
+            </p>
+
+            <div class="edu-actions">
+              <a class="btn btn--ghost" href="../files/bemani-castellarin-critical-appraisal.Rmd"
+                 download>Download the R Markdown source &darr;</a>
+            </div>
+          </div>
+
+          <!-- Decorative only: a magnifier sweeping across a bar chart, a nod
+               to reading a paper's data closely. Hidden on narrow screens
+               (see css/style.css section 10). -->
+          <div class="artifact-graphic artifact-graphic--appraise" aria-hidden="true">
+            <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 46 H50" stroke-opacity="0.5"/>
+                <rect x="10" y="30" width="7" height="16" rx="2" fill="currentColor" fill-opacity="0.16"/>
+                <rect x="21" y="20" width="7" height="26" rx="2" fill="currentColor" fill-opacity="0.16"/>
+                <rect x="32" y="34" width="7" height="12" rx="2" fill="currentColor" fill-opacity="0.16"/>
+                <rect x="43" y="12" width="7" height="34" rx="2" fill="currentColor" fill-opacity="0.16"/>
+                <g class="artifact-graphic-lens">
+                  <circle cx="18" cy="22" r="9" style="fill: var(--bg)" fill-opacity="0.9"/>
+                  <circle cx="18" cy="22" r="9"/>
+                  <path d="M24.5 28.5 L31 35" stroke-width="2.4"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </li>
+
+      </ol>
     </div>
   </section>
 

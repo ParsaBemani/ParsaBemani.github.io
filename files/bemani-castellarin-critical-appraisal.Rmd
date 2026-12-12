@@ -1,0 +1,109 @@
+---
+title: "Assignment 1: Critical appraisal of Castellarin et al. (2012)"
+subtitle: "Fusobacterium nucleatum infection is prevalent in human colorectal carcinoma"
+author: "Amirparsa Bemani"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    number_sections: false
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Q1. Summary Tweet
+
+RNA sequencing of 11 colorectal tumour and normal pairs found *Fusobacterium nucleatum* enriched in tumours. qPCR in 99 subjects agreed (mean 415x, p = 0.0000025) and high load tracked with nodal spread. But the 11 are inside the 99, the mean is driven by extremes, and the design cannot show cause.
+
+## Q2. What was the hypothesis? Is the hypothesis likely or unlikely? What type of evidence and prior information would alter your opinion?
+
+The hypothesis. *Fusobacterium nucleatum* is present at higher abundance in colorectal carcinoma tissue than in matched adjacent normal tissue from the same patient.
+
+The paper gives good grounds for thinking it likely. It describes F. nucleatum as an invasive, adherent and pro inflammatory anaerobe, well established in periodontitis and found invading tissue in acute appendicitis, where its presence correlates with severity. It reports that the organism is cultured more readily from the gut of patients with gastrointestinal disease than from healthy controls, and that strains from inflamed tissue tend to be more invasive. It also notes that 15 percent or more of the cancer burden worldwide is attributable to known infectious agents, and that inflammation is a recognised risk factor for colorectal cancer.
+
+Two things work against it. The authors state that F. nucleatum is regarded as an oral pathogen and is not abundant in the normal gut and call their own finding largely unexpected. And the hypothesis concerns only where the organism is found, so it would be satisfied equally by one that settles on tumour tissue without contributing to it. They concede this, writing that it may be an opportunistic infection at an immunocompromised site.
+
+Three kinds of evidence would raise my confidence. Independent confirmation in a different cohort using a different method, which the paper notes arrived in the same issue from another group. Detection of the organism in early stage adenomas, which the authors propose screening and which their own three adenoma sections hint at, since two had very high content and one gave the highest ratio in the study. And a link between abundance and inflammation in the same tissue, which matters because inflammation is the mechanism their reasoning depends on. The paper had the data to test this and did not find it, since their scoring of lymphocytic and myeloid infiltrates showed no association with abundance.
+
+## Q3. How well did the group report on and control for confounders? Can you identify confounders that they missed? How might this affect the results?
+
+The researchers controlled for many confounders. The matched pair design holds genetics, age, sex, diet and smoking constant within each patient, handling is documented at 31 minutes from resection to freezing with the blade cleaned between samples, and they report negative findings for stage, site, treatment, age, survival, immune infiltrate and necrosis.
+
+The confounder they missed is tumour bulk, meaning how large the tumour is and how much of the bowel it occupies. The evidence is in their own results. They report that Fusobacterium abundance was higher in tumours with more than 50 percent circumferential involvement, meaning the tumour wraps more than half way around the bowel wall (p = 0.0023), and in the same paragraph that high abundance patients more often had nodal metastases (29 of 39 versus 26 of 58, one tailed Fisher, p = 0.0035). Larger tumours are more likely to have reached the nodes and also present more surface for an anaerobe, so tumour bulk plausibly drives both. They never adjust for it, never state the cut point used to split high from low, and never put the two findings together. This cannot be checked by a reader either, because Figure 2 plots ratios only and the per patient values are never released. The effect is that the paper's one clinical claim becomes uninterpretable, and it was fixable with data they already had.
+
+## Q4. What is the effect size that you anticipate for any association? How does your preconceived idea fit with their observations?
+
+I would expect the tumour to have maybe 2 to 5 times more Fusobacterium than normal tissue, with a lot of overlap between patients.
+
+Figure 1 fits that expectation better than the headline does. Nine of 11 subjects showed at least twofold more in tumour, but the range runs from 0.1 fold to 256 fold, meaning at least one subject had roughly ten times more in the normal tissue than in the tumour. The reported mean of 79 fold sits far above the twofold threshold most subjects cleared, so even here the average describes the top of the range rather than the typical patient.
+
+Figure 2 reports 415 times more, but that is also an average. When the replication team examined the same data, the middle patient had about 3 times more and a quarter of patients had essentially no increase. So most patients showed a small difference and a handful showed enormous ones, and the average reports the handful.
+
+The handful arise because the bacteria were barely detectable in many samples. When a measurement sits at the edge of what the machine can pick up, a tiny difference turns into a huge fold change, and both studies recorded samples that never amplified as though they had a real value at the final cycle. The two figures also measure different things. Figure 1 counts RNA, mostly ribosomal transcripts, which reflects how active the bacteria are. Figure 2 counts DNA, which reflects how many are present. The 79 fold and 415 fold figures are therefore not the same quantity and should not be read as one result growing into another.
+
+## Q5. Why did the independent replication not find comparable results?
+
+They could not detect the organism in most samples: 25 percent of tumours, 15 percent of adjacent normal and zero percent of matched normal after sequence confirmation, so the planned control comparison could not be run. This was not an assay failure, since their assay ran at 99 percent efficiency and detected 1 pg of purified DNA, and input was raised from 5 ng to 100 ng. Sequencing the products showed that above Ct 35 much of the amplification was nonspecific, a check the original never performed. Their sample size was calculated from the original's published p value, so the study was powered against an inflated effect. Other groups using the same primer and probe set reported only 12 to 13 percent of tumours positive, which makes the original the outlier rather than the replication.
+
+## Q6. Are the original methods well described, and the results and conclusions well justified? What methods and data are available? What data are not? How does that affect your conclusions?
+
+The methods are detailed enough for another lab to repeat the work. They give software versions and settings for the sequence alignment, PCR efficiencies, cycling conditions, and full primer sequences. There is one printing error: the reverse primer and the probe are listed as the same sequence, so one must be wrong.
+
+Both figures are weakly reported as data. Figure 1 has no statistical test of any kind, and its heat map runs on a log10 colour scale from zero to 66,896, so a twofold difference cannot be distinguished by eye. The claim that nine of 11 subjects were enriched has to be taken on trust because the figure cannot show it. Figure 2 is a plot with no underlying numbers, so the actual measurements are never shown, and the paper does not say how many samples failed to amplify or what value those were given. It does not say where the line was drawn between high and low Fusobacterium for the lymph node analysis, or why that analysis has 97 patients when the study has 99. It does not say how 415 was calculated. They ran no blank controls and never sequenced the qPCR products.
+
+The sequencing reads behind Figure 1 are deposited in the SRA under SRP007584, so that part can be checked. The qPCR data behind Figure 2 were not, and Figure 2 is what the paper rests on. So nobody can redo the main comparison while properly handling the failed samples or retest the lymph node claim while accounting for tumour size.
+
+The conclusions hold up unevenly. That Fusobacterium is more abundant in tumours is justified and later work supports it. The culture work is careful, though it rests on one isolate from one patient. The 415 fold figure is not justified, and the lymph node claim is weak as reported. The title is overstated twice over, since infection implies a cause the study cannot test and prevalent implies a frequency it never measured. Their own discussion concedes both.
+
+## Q7. What are the potential motivations and conflicts of the research team? What are they selling?
+
+They are mainly selling the method, not the bacterium. The Introduction is largely an argument for metagenomics as a way of finding infectious agents, and the team cites its own earlier paper on that approach along with its own assembly software. They are also selling the tissue bank. The Methods describe the BC Cancer Agency repository at length and favourably, the author who runs it is on the paper, and the supporting citation is his own.
+
+The discussion names the commercial direction itself: screening, biomarkers, vaccination, antimicrobial therapy and bacterial cancer therapy, though it calls the biomarker idea speculative. The invasion assay also relies on antibodies and a protocol from one author's own lab. There is no competing interests statement anywhere in the article, so a reader cannot check for patents or company ties.
+
+## Q8. Complete this conditional probability thought experiment.
+
+The test catches only half of real infections but almost never flags a healthy person. So the answer depends mostly on how likely the person was to have covid before they tested.
+
+Work it as counts in a million people. At 1 percent prevalence, 10,000 have covid and 990,000 do not. The test finds half the infected, giving 5,000 true positives. It also wrongly flags 0.5 percent of the healthy, giving 4,950 false positives. Almost half the positives are wrong, so an asymptomatic person who tests positive has only about a 50 percent chance of having covid.
+
+Raising the starting chance fixes this. A symptomatic person at 1 percent prevalence starts at 5 percent, and a positive then means 84 percent. At 10 percent prevalence an asymptomatic positive means 92 percent and a symptomatic positive means 99 percent.
+
+```{r conditional-probability}
+sens <- 0.50      # test catches half of real infections
+spec <- 0.995     # test wrongly flags 0.5 percent of healthy people
+N    <- 1e6       # population size given in the question
+
+# chance of having covid after a POSITIVE test
+ppv <- function(prior) {
+  tp <- N * prior * sens              # infected people who test positive
+  fp <- N * (1 - prior) * (1 - spec)  # healthy people who test positive
+  tp / (tp + fp)                      # share of positives that are real
+}
+
+# chance of having covid after a NEGATIVE test
+neg_risk <- function(prior) {
+  fn <- N * prior * (1 - sens)        # infected people the test misses
+  tn <- N * (1 - prior) * spec        # healthy people who test negative
+  fn / (fn + tn)                      # share of negatives that are wrong
+}
+
+# symptomatic priors are 5 times the prevalence, as the question states
+priors <- c(asymptomatic_1pct  = 0.01,
+            symptomatic_1pct   = 0.05,
+            asymptomatic_10pct = 0.10,
+            symptomatic_10pct  = 0.50)
+
+round(data.frame(prior          = priors,
+                 after_positive = ppv(priors),
+                 after_negative = neg_risk(priors)), 4)
+```
+
+The negative results matter too. Because the test misses half of all infections, a negative clears nobody. At 10 percent prevalence a symptomatic person who tests negative still has a 33 percent chance of having covid.
+
+In short, the high specificity is what makes a positive worth anything, and the poor sensitivity is what stops a negative from ruling covid out. The same result means 50 percent or 99 percent depending only on who took the test.
