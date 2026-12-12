@@ -10,6 +10,7 @@
    4. Courses wheel menu (home page and Masters hub)
    5. Footer year
    6. Work slideshows (course pages)
+   7. Document viewer expand/collapse (course pages)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -215,6 +216,29 @@ document.addEventListener('DOMContentLoaded', function () {
     track.addEventListener('scroll', function () { update(); });
     window.addEventListener('resize', function () { update(); });
     update();
+  });
+
+
+  /* ------------------------------------------------------------------
+     7. DOCUMENT VIEWER (course pages, Selected work)
+     Expand lets the page column grow to its full height; Collapse puts
+     the short scrolling window back and returns to the top.
+     ------------------------------------------------------------------ */
+
+  document.querySelectorAll('[data-doc-viewer]').forEach(function (viewer) {
+    var toggle = viewer.querySelector('.doc-viewer-toggle');
+    var pages = viewer.querySelector('.doc-viewer-pages');
+    if (!toggle || !pages) { return; }
+
+    toggle.addEventListener('click', function () {
+      var open = viewer.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Collapse' : 'Expand';
+      if (!open) {
+        pages.scrollTop = 0;
+        viewer.scrollIntoView({ block: 'nearest' });
+      }
+    });
   });
 
 });

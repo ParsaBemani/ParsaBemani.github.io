@@ -1016,6 +1016,78 @@ a.card { display: block; color: inherit; text-decoration: none; }
 }
 .slideshow-btn:hover:not(:disabled) { background: var(--accent-soft); }
 .slideshow-btn:disabled { opacity: 0.35; cursor: default; }
+/* --- Document viewer: a submitted paper as a scrollable column of page
+   images. Collapsed it's a short window you scroll inside; Expand (js/main.js
+   section 7) lets it grow to show every page; Open PDF opens the real file. */
+.doc-viewer {
+  max-width: 560px;
+  margin: 0.9rem 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+.doc-viewer-pages {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  overscroll-behavior: contain;
+}
+.doc-viewer.is-expanded .doc-viewer-pages { max-height: none; }
+.doc-viewer-pages:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.doc-viewer-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.doc-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 0.85rem;
+}
+.doc-viewer-hint { margin-right: auto; color: var(--ink-faint); }
+.doc-viewer-toggle {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.doc-viewer-toggle:hover { background: var(--accent-soft); }
+.doc-viewer-bar a { font-weight: 600; }
+
+/* Community Research Ethics: a shield over three participants, pulsing. */
+.artifact-graphic--shield { width: 56px; height: 60px; }
+.artifact-graphic-shield {
+  transform-origin: 28px 27px;
+  animation: artifact-shield-pulse 3.2s ease-in-out infinite;
+}
+@keyframes artifact-shield-pulse {
+  0%, 100% { transform: scale(1);    fill-opacity: 0.12; }
+  50%      { transform: scale(1.06); fill-opacity: 0.24; }
+}
+
+/* GMO debate: a seedling whose leaves sway in turn. */
+.artifact-graphic--sprout { width: 48px; height: 60px; }
+.artifact-graphic-leaf { animation: artifact-leaf-sway 3s ease-in-out infinite; }
+.artifact-graphic-leaf--l { transform-origin: 24px 34px; }
+.artifact-graphic-leaf--r { transform-origin: 24px 28px; animation-delay: 1.5s; }
+@keyframes artifact-leaf-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-9deg); }
+}
+
 .slideshow-count {
   min-width: 3.2em;
   text-align: center;
